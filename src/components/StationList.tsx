@@ -1,0 +1,115 @@
+import { MapPin, Star } from 'lucide-react';
+import type { Language, Station } from '../types';
+import { T, txt } from '../data/translations';
+import { getFreeSlotsCount } from '../utils/chargingMath';
+
+interface StationListProps {
+  stations: Station[];
+  searchQuery: string;
+  onResetFilters: () => void;
+  selectedStationId: string;
+  hoveredStationId: string | null;
+  onHoverStation: (id: string | null) => void;
+  onSelectStationAndOpen: (id: string) => void;
+  lang: Language;
+}
+
+export function StationList({
+  stations,
+  searchQuery,
+  onResetFilters,
+  selectedStationId,
+  hoveredStationId,
+  onHoverStation,
+  onSelectStationAndOpen,
+  lang,
+}: StationListProps) {
+  if (stations.length === 0) {
+    return (
+      <div className="p-10 rounded-3xl bg-white/92 backdrop-blur-xl border border-[#F9D0E2] text-center lux-pink-shadow space-y-4">
+        <p className="text-lg font-bold text-[#26131D]">
+          {txt(T.s1.noMatches, lang)}
+          {searchQuery ? ` “${searchQuery}”` : ''}
+        </p>
+        <button
+          type="button"
+          onClick={onResetFilters}
+          className="px-6 py-2.5 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-sm font-bold cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+        >
+          {txt(T.s1.showAllBtn, lang)}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {stations.map((st) => {
+        const freeCount = getFreeSlotsCount(st);
+        const totalCount = st.slots.length;
+        const isZeroFree = freeCount === 0;
+        const isLowOrWarning = st.isCheckOnArrival || freeCount <= 1;
+        const isActive = st.id === hoveredStationId || st.id === selectedStationId;
+
+        return (
+          <div
+            key={st.id}
+            onMouseEnter={() => onHoverStation(st.id)}
+            onMouseLeave={() => onHoverStation(null)}
+            className={`rounded-3xl bg-white/92 backdrop-blur-xl border p-6 lux-pink-shadow transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-5 ${
+              isActive
+                ? 'border-[var(--accent-pink)] ring-2 ring-[#EC4899]/15'
+                : 'border-[#F9D0E2] hover:border-[var(--accent-pink)]'
+            }`}
+          >
+            <div className="space-y-2 min-w-0">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="font-display text-2xl font-bold text-[#26131D] leading-tight">
+                  {txt(st.name, lang)}
+                </h2>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#BE185D] text-xs font-extrabold">
+                  <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
+                  {st.rating}
+                </span>
+              </div>
+
+              <p className="text-base font-medium text-[#6B525E] inline-flex items-center gap-1.5">
+                <MapPin className="w-4 h-4 text-[var(--accent-pink)] shrink-0" />
+                <span>
+                  {txt(st.area, lang)} • {st.distanceKm} km ({st.etaMins}{' '}
+                  {txt(T.s1.minsText, lang)})
+                </span>
+              </p>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <span
+                  className={`px-3.5 py-1 rounded-full text-xs font-extrabold ${
+                    isZeroFree
+                      ? 'bg-red-100 text-[#EF4444]'
+                      : isLowOrWarning
+                      ? 'bg-amber-100 text-[#B45309]'
+                      : 'bg-emerald-100 text-[#047857]'
+                  }`}
+                >
+                  {freeCount}/{totalCount} {txt(T.s1.freeText, lang)}
+                </span>
+
+                <span className="px-3.5 py-1 rounded-full bg-[#FFF6F9] border border-[#F9D0E2] text-xs font-bold text-[#26131D]">
+                  ₹{st.ratePerUnit} / {txt(T.s1.unitText, lang)}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onSelectStationAndOpen(st.id)}
+              className="shrink-0 h-13 px-6 rounded-2xl bg-[#FCE7F3] hover:bg-[var(--accent-pink)] text-[#BE185D] hover:text-white font-bold text-base inline-flex items-center justify-center transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+            >
+              {txt(T.s1.selectBtn, lang)}
+            </button>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
