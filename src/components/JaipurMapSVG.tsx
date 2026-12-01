@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MapPin, Navigation, Zap } from 'lucide-react';
+import { AlertTriangle, MapPin, Navigation, Sun, Zap } from 'lucide-react';
 import type { ConditionMode, FidelityMode, Language, LocalizedText, Station } from '../types';
 import { T, txt } from '../data/translations';
 import { getFreeSlotsCount } from '../utils/chargingMath';
@@ -24,20 +24,20 @@ export const USER_LOCATIONS: UserLocationOption[] = [
     label: T.map.locations.wtpLabel,
     fullLabel: T.map.locations.wtpFull,
     subtitle: T.map.locations.wtpFull,
-    mapX: 74,
-    mapY: 52,
+    mapX: 72,
+    mapY: 48,
     labelSide: 'left',
-    bowFactor: 0.25,
+    bowFactor: -0.18,
   },
   {
     id: 'vaishali',
     label: T.map.locations.vaishaliLabel,
     fullLabel: T.map.locations.vaishaliLabel,
     subtitle: T.map.locations.vaishaliSub,
-    mapX: 16,
-    mapY: 48,
+    mapX: 15,
+    mapY: 54,
     labelSide: 'below',
-    bowFactor: 0.35,
+    bowFactor: 0.45,
   },
   {
     id: 'c-scheme',
@@ -64,14 +64,14 @@ export const USER_LOCATIONS: UserLocationOption[] = [
 // Grounded Jaipur geography spaced cleanly so permanent pins, sub-pills,
 // nearest info cards, road labels, and radar beacons never collide.
 const MAP_PIN_COORDS: Record<string, { x: number; y: number }> = {
-  vaishali: { x: 21, y: 34 },
+  vaishali: { x: 21, y: 41 },
   'c-scheme': { x: 38, y: 50 },
-  gt: { x: 57, y: 30 },
+  gt: { x: 52, y: 31 },
   wtp: { x: 85, y: 48 },
-  nh48: { x: 19, y: 86 },
-  'ep-mall': { x: 23, y: 69 },
-  sitapura: { x: 49, y: 90 },
-  airport: { x: 82, y: 89 },
+  nh48: { x: 19, y: 84 },
+  'ep-mall': { x: 28, y: 70 },
+  sitapura: { x: 49, y: 86 },
+  airport: { x: 82, y: 85 },
 };
 
 const SHORT_NAMES: Record<string, LocalizedText> = {
@@ -201,7 +201,7 @@ function getNearestCardStyle(
       if (isFullScreenView) {
         return {
           style: {
-            left: '4%',
+            left: '2%',
             top: '2%',
           },
           transformClass: '',
@@ -244,7 +244,7 @@ function getNearestCardStyle(
       return {
         style: {
           right: '2.5%',
-          top: isFullScreenView ? '3%' : '10%',
+          top: isFullScreenView ? '2%' : '11%',
         },
         transformClass: '',
       };
@@ -263,6 +263,52 @@ function getLocationPillPosition(side: UserLocationOption['labelSide']): string 
     default:
       return 'top-1/2 -translate-y-1/2 right-5';
   }
+}
+
+function NoShedMapTag({
+  lang,
+  isLofi,
+  isFullScreenView,
+  compactPin = false,
+  className = '',
+}: {
+  lang: Language;
+  isLofi: boolean;
+  isFullScreenView: boolean;
+  compactPin?: boolean;
+  className?: string;
+}) {
+  const lofiText = compactPin
+    ? lang === 'hi'
+      ? '[ ! ] शेड नहीं'
+      : '[ ! ] No Shed'
+    : txt(T.noShed.lofiLabel, lang);
+
+  return (
+    <span
+      className={`pointer-events-none inline-flex items-center gap-0.5 rounded-full font-extrabold whitespace-nowrap border ${
+        isFullScreenView
+          ? 'px-1.5 py-0.5 text-[8.5px] lg:text-[9.5px]'
+          : 'px-1.5 py-0.5 text-[8px]'
+      } ${
+        isLofi
+          ? 'bg-zinc-100 text-zinc-900 border-dashed border-zinc-900 shadow-none'
+          : 'bg-amber-50 text-amber-800 border-amber-300 shadow-xs'
+      } ${className}`}
+    >
+      <AlertTriangle
+        className={`w-2.5 h-2.5 shrink-0 ${
+          isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+        }`}
+      />
+      <Sun
+        className={`w-2.5 h-2.5 shrink-0 ${
+          isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+        }`}
+      />
+      <span>{isLofi ? lofiText : txt(T.noShed.pill, lang)}</span>
+    </span>
+  );
 }
 
 interface LocationPresetPillsProps {
@@ -695,8 +741,19 @@ function JaipurMapCanvas({
             aria-label={`${txt(st.name, lang)} - ${freeCount}/${totalCount} ${txt(
               T.map.slotsAvailable,
               lang
-            )}`}
+            )}${!st.hasShed ? ` - ${txt(T.noShed.pill, lang)}` : ''}`}
           >
+            {/* Non-nearest unshaded tag above pin so sub-pill below stays clear */}
+            {!isNearest && !st.hasShed && (
+              <NoShedMapTag
+                lang={lang}
+                isLofi={isLofi}
+                isFullScreenView={isFullScreenView}
+                compactPin
+                className="mb-0.5"
+              />
+            )}
+
             {/* Pin Marker */}
             <div className="relative flex items-center justify-center">
               {/* Constant Pulsing Emerald + Light Pink Halo Ring for Nearest Pin */}
@@ -794,6 +851,17 @@ function JaipurMapCanvas({
               )}
             </div>
 
+            {/* Nearest unshaded tag directly below pin (outside halo ring) */}
+            {isNearest && !st.hasShed && (
+              <NoShedMapTag
+                lang={lang}
+                isLofi={isLofi}
+                isFullScreenView={isFullScreenView}
+                compactPin
+                className="mt-2.5"
+              />
+            )}
+
             {/* Always-On Slot & Time Pill Directly Below Every Other Station Pin */}
             {!isNearest && (
               <span
@@ -843,8 +911,8 @@ function JaipurMapCanvas({
           style={nearestCardAnchor.style}
           className={`absolute z-35 ${nearestCardAnchor.transformClass} rounded-2xl transition-all duration-300 ${
             isFullScreenView
-              ? 'w-[158px] lg:w-[224px] p-2 lg:p-3.5'
-              : 'w-[150px] sm:w-[162px] p-2'
+              ? 'w-[202px] lg:w-[244px] p-2 lg:p-3.5'
+              : 'w-[148px] sm:w-[158px] p-2'
           } ${
             isLofi
               ? 'bg-white border-2 border-dashed border-zinc-900 shadow-none'
@@ -891,15 +959,23 @@ function JaipurMapCanvas({
               {getFreeSlotsCount(nearestFreeStation)}/{nearestFreeStation.slots.length}{' '}
               {txt(T.map.slotsAvailable, lang)}
             </span>
+
+            {!nearestFreeStation.hasShed && (
+              <NoShedMapTag
+                lang={lang}
+                isLofi={isLofi}
+                isFullScreenView={isFullScreenView}
+              />
+            )}
           </div>
 
           <div
-            className={`mt-1.5 flex items-center justify-between gap-1.5 ${
+            className={`mt-1.5 flex flex-wrap items-center justify-between gap-1 ${
               isFullScreenView ? 'lg:mt-2' : ''
             }`}
           >
             <span
-              className={`font-extrabold text-[#6B525E] whitespace-nowrap ${
+              className={`font-extrabold text-[#6B525E] leading-tight ${
                 isFullScreenView ? 'text-[10px] lg:text-xs' : 'text-[9px] sm:text-[9.5px]'
               }`}
             >
@@ -909,7 +985,7 @@ function JaipurMapCanvas({
             <button
               type="button"
               onClick={() => onSelectStation(nearestFreeStation.id)}
-              className={`shrink-0 rounded-xl font-extrabold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 whitespace-nowrap ${
+              className={`shrink-0 ml-auto rounded-xl font-extrabold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 whitespace-nowrap ${
                 isFullScreenView
                   ? 'px-2 py-1 text-[10px] lg:px-3 lg:py-1.5 lg:text-xs'
                   : 'px-1.5 py-0.5 text-[9.5px]'

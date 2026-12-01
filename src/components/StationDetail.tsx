@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
+  Sun,
   SunMedium,
   Umbrella,
   Wind,
@@ -20,6 +21,7 @@ import {
 } from 'lucide-react';
 import type {
   ConditionMode,
+  FidelityMode,
   Language,
   SlotReportReason,
   Station,
@@ -45,6 +47,7 @@ interface StationDetailProps {
   onSelectSlot: (slotId: string) => void;
   condition: ConditionMode;
   lang: Language;
+  fidelity?: FidelityMode;
   customPhotos: Record<string, string>;
   onUploadPhotoFile: (photoId: string, file: File) => void;
   onReportSlot: (slotId: string, reason: SlotReportReason) => void;
@@ -64,6 +67,7 @@ export function StationDetail({
   onSelectSlot,
   condition,
   lang,
+  fidelity = 'hifi',
   customPhotos,
   onUploadPhotoFile,
   onReportSlot,
@@ -178,10 +182,40 @@ export function StationDetail({
           </p>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FCE7F3] border border-[#F9D0E2] text-[#BE185D] text-sm font-extrabold">
-          <Star className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B]" />
-          {station.rating} ({station.reviewCount})
-        </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {!station.hasShed && (
+            <span
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold ${
+                fidelity === 'lofi'
+                  ? 'bg-zinc-100 border-2 border-dashed border-zinc-900 text-zinc-900'
+                  : condition === 'hot'
+                  ? 'bg-amber-100 border-2 border-[#F59E0B] text-amber-900 shadow-[0_0_16px_rgba(245,158,11,0.35)]'
+                  : 'bg-amber-50 border border-amber-300 text-amber-800'
+              }`}
+            >
+              <AlertTriangle
+                className={`w-4 h-4 shrink-0 ${
+                  fidelity === 'lofi' ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+                }`}
+              />
+              <Sun
+                className={`w-4 h-4 shrink-0 ${
+                  fidelity === 'lofi' ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+                }`}
+              />
+              <span>
+                {fidelity === 'lofi'
+                  ? txt(T.noShed.lofiLabel, lang)
+                  : txt(T.noShed.pill, lang)}
+              </span>
+            </span>
+          )}
+
+          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FCE7F3] border border-[#F9D0E2] text-[#BE185D] text-sm font-extrabold">
+            <Star className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B]" />
+            {station.rating} ({station.reviewCount})
+          </span>
+        </div>
       </div>
 
       {/* 3-Photo Station Gallery (Exclusive to Screen 2) */}
@@ -219,6 +253,50 @@ export function StationDetail({
           ))}
         </div>
       </section>
+
+      {/* Prominent 1-Line No-Shed / Heat Warning Strip Directly Beneath Title & Photo Gallery */}
+      {!station.hasShed && (
+        <div
+          className={`rounded-2xl px-4 py-3.5 flex flex-wrap sm:flex-nowrap items-center gap-3 transition-all ${
+            fidelity === 'lofi'
+              ? 'bg-zinc-100 border-2 border-dashed border-zinc-900 text-zinc-900 shadow-none'
+              : condition === 'hot'
+              ? 'bg-amber-100/85 border-2 border-[#F59E0B] text-amber-950 ring-2 ring-[#F59E0B]/30 shadow-[0_0_24px_rgba(245,158,11,0.32)]'
+              : 'bg-amber-50 border border-amber-300 text-amber-800 shadow-xs'
+          }`}
+        >
+          <span
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl shrink-0 ${
+              fidelity === 'lofi'
+                ? 'bg-white border border-dashed border-zinc-800'
+                : condition === 'hot'
+                ? 'bg-amber-200/85 shadow-[0_0_14px_rgba(245,158,11,0.55)]'
+                : 'bg-amber-100'
+            }`}
+          >
+            <AlertTriangle
+              className={`w-4 h-4 ${
+                fidelity === 'lofi' ? 'text-zinc-900' : 'text-amber-700 animate-pulse'
+              }`}
+            />
+            <Sun
+              className={`w-4 h-4 ${
+                fidelity === 'lofi' ? 'text-zinc-900' : 'text-amber-700 animate-pulse'
+              }`}
+            />
+          </span>
+
+          <p className="text-sm sm:text-base font-bold leading-snug">
+            {fidelity === 'lofi' ? (
+              <span>
+                {txt(T.noShed.lofiLabel, lang)} — {txt(T.noShed.statement, lang)}
+              </span>
+            ) : (
+              <span>⚠️ {txt(T.noShed.statement, lang)}</span>
+            )}
+          </p>
+        </div>
+      )}
 
       {/* Main 58 / 42 Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">

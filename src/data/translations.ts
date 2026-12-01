@@ -108,6 +108,16 @@ export const T = {
     showAllBtn: { en: 'Show All', hi: 'सभी दिखाएं' },
   },
 
+  // No Shed / Open-Air Heat Warning (for hasShed: false stations)
+  noShed: {
+    pill: { en: '⚠️ No Shed', hi: '⚠️ शेड नहीं है' },
+    statement: {
+      en: 'No shed here — direct heat may lower charging efficiency and take longer than usual.',
+      hi: 'यहाँ शेड नहीं है — सीधी गर्मी से चार्जिंग की स्पीड कम हो सकती है और ज़्यादा समय लग सकता है।',
+    },
+    lofiLabel: { en: '[ ! ] No Shed Warning', hi: '[ ! ] शेड नहीं चेतावनी' },
+  },
+
   // Live Location & Nearest Station Map Highlights
   map: {
     youAreHere: { en: 'You are here', hi: 'आप यहाँ हैं' },

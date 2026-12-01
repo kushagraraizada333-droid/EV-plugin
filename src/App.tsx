@@ -613,6 +613,7 @@ export function App() {
                     onSelectStationAndOpen={handleSelectStationAndOpen}
                     condition={condition}
                     lang={lang}
+                    fidelity={fidelity}
                   />
                 </div>
 
@@ -655,6 +656,7 @@ export function App() {
             }
             condition={condition}
             lang={lang}
+            fidelity={fidelity}
             customPhotos={customPhotoUrls}
             onUploadPhotoFile={handleUploadPhotoFile}
             onReportSlot={handleReportSlot}
@@ -680,6 +682,7 @@ export function App() {
             driverType={session.driverType}
             condition={condition}
             lang={lang}
+            fidelity={fidelity}
             onBackDetails={() => navigateScreen(2)}
             onStartCharging={handleStartCharging}
           />

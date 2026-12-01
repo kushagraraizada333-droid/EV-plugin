@@ -1,5 +1,5 @@
-import { MapPin, Star, Zap } from 'lucide-react';
-import type { ConditionMode, Language, Station } from '../types';
+import { AlertTriangle, MapPin, Star, Sun, Zap } from 'lucide-react';
+import type { ConditionMode, FidelityMode, Language, Station } from '../types';
 import { T, txt } from '../data/translations';
 import { getFreeSlotsCount } from '../utils/chargingMath';
 import { getStationProximity, type UserLocationId } from './JaipurMapSVG';
@@ -16,6 +16,7 @@ interface StationListProps {
   onSelectStationAndOpen: (id: string) => void;
   condition: ConditionMode;
   lang: Language;
+  fidelity?: FidelityMode;
 }
 
 export function StationList({
@@ -30,7 +31,9 @@ export function StationList({
   onSelectStationAndOpen,
   condition,
   lang,
+  fidelity = 'hifi',
 }: StationListProps) {
+  const isLofi = fidelity === 'lofi';
   if (stations.length === 0) {
     return (
       <div className="p-10 rounded-3xl bg-white/92 backdrop-blur-xl border border-[#F9D0E2] text-center lux-pink-shadow space-y-4">
@@ -99,6 +102,34 @@ export function StationList({
                 </span>
               </p>
 
+              {!st.hasShed && (
+                <p
+                  className={`text-xs font-semibold flex items-start gap-1.5 ${
+                    isLofi
+                      ? 'px-2.5 py-1 rounded-lg border border-dashed border-zinc-800 bg-zinc-100 text-zinc-900'
+                      : 'text-amber-800'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-0.5 shrink-0 mt-0.5">
+                    <AlertTriangle
+                      className={`w-3.5 h-3.5 ${
+                        isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+                      }`}
+                    />
+                    <Sun
+                      className={`w-3.5 h-3.5 ${
+                        isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+                      }`}
+                    />
+                  </span>
+                  <span>
+                    {isLofi
+                      ? `${txt(T.noShed.lofiLabel, lang)} — ${txt(T.noShed.statement, lang)}`
+                      : txt(T.noShed.statement, lang)}
+                  </span>
+                </p>
+              )}
+
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <span
                   className={`px-3.5 py-1 rounded-full text-xs font-extrabold ${
@@ -111,6 +142,30 @@ export function StationList({
                 >
                   {freeCount}/{totalCount} {txt(T.s1.freeText, lang)}
                 </span>
+
+                {!st.hasShed && (
+                  <span
+                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-extrabold ${
+                      isLofi
+                        ? 'bg-zinc-100 border border-dashed border-zinc-900 text-zinc-900'
+                        : 'bg-amber-50 border border-amber-300 text-amber-800'
+                    }`}
+                  >
+                    <AlertTriangle
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+                      }`}
+                    />
+                    <Sun
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+                      }`}
+                    />
+                    <span>
+                      {isLofi ? txt(T.noShed.lofiLabel, lang) : txt(T.noShed.pill, lang)}
+                    </span>
+                  </span>
+                )}
 
                 <span className="px-3.5 py-1 rounded-full bg-[#FFF6F9] border border-[#F9D0E2] text-xs font-bold text-[#26131D]">
                   ₹{st.ratePerUnit} / {txt(T.s1.unitText, lang)}

@@ -42,10 +42,18 @@ export function loadAppState(): PersistedAppState {
       return fallback;
     }
 
-    const validStations =
+    const rawStations =
       Array.isArray(parsed.stations) && parsed.stations.length === INITIAL_STATIONS.length
         ? parsed.stations
         : fallback.stations;
+
+    const validStations = rawStations.map((st) => {
+      const initMatch = INITIAL_STATIONS.find((init) => init.id === st.id);
+      return {
+        ...st,
+        hasShed: initMatch ? initMatch.hasShed : Boolean(st.hasShed),
+      };
+    });
 
     const screenVal =
       parsed.screen === 1 || parsed.screen === 2 || parsed.screen === 3 || parsed.screen === 4

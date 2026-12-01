@@ -84,6 +84,7 @@ export interface Station {
   isCheckOnArrival: boolean;
   howWeKnow: LocalizedText;
   arrivalWarning?: LocalizedText;
+  hasShed: boolean;
   shade: ShadeType;
   hasAcLounge: boolean;
   hasWashrooms: boolean;

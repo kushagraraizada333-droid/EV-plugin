@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
   Briefcase,
   CheckCircle2,
   Loader2,
   PlugZap,
+  Sun,
   Wallet,
   Zap,
 } from 'lucide-react';
 import type {
   ConditionMode,
   DriverType,
+  FidelityMode,
   Language,
   Station,
   UpiApp,
@@ -27,6 +30,7 @@ interface PayAndStartProps {
   driverType: DriverType;
   condition: ConditionMode;
   lang: Language;
+  fidelity?: FidelityMode;
   onBackDetails: () => void;
   onStartCharging: (params: {
     slotCodeInput: string;
@@ -43,6 +47,7 @@ export function PayAndStart({
   driverType,
   condition,
   lang,
+  fidelity = 'hifi',
   onBackDetails,
   onStartCharging,
 }: PayAndStartProps) {
@@ -137,6 +142,34 @@ export function PayAndStart({
 
         {/* 2. Honest Transparent Price */}
         <div className="space-y-4">
+          {!station.hasShed && (
+            <div
+              className={`p-3.5 rounded-2xl flex items-center gap-2.5 text-xs sm:text-sm font-bold ${
+                fidelity === 'lofi'
+                  ? 'bg-zinc-100 border-2 border-dashed border-zinc-900 text-zinc-900'
+                  : 'bg-amber-50 border border-amber-300 text-amber-800'
+              }`}
+            >
+              <span className="inline-flex items-center gap-1 shrink-0">
+                <AlertTriangle
+                  className={`w-4 h-4 ${
+                    fidelity === 'lofi' ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+                  }`}
+                />
+                <Sun
+                  className={`w-4 h-4 ${
+                    fidelity === 'lofi' ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
+                  }`}
+                />
+              </span>
+              <span>
+                {fidelity === 'lofi'
+                  ? `${txt(T.noShed.lofiLabel, lang)} — ${txt(T.noShed.statement, lang)}`
+                  : `⚠️ ${txt(T.noShed.statement, lang)}`}
+              </span>
+            </div>
+          )}
+
           <div className="p-4 rounded-2xl bg-[#FCE7F3]/75 border border-[#F9D0E2] flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base font-bold text-[#26131D]">
             <span>
               ₹{station.ratePerUnit} / {txt(T.s1.unitText, lang)}
