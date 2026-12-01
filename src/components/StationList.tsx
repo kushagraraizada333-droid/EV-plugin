@@ -1,16 +1,20 @@
-import { MapPin, Star } from 'lucide-react';
-import type { Language, Station } from '../types';
+import { MapPin, Star, Zap } from 'lucide-react';
+import type { ConditionMode, Language, Station } from '../types';
 import { T, txt } from '../data/translations';
 import { getFreeSlotsCount } from '../utils/chargingMath';
+import { getStationProximity, type UserLocationId } from './JaipurMapSVG';
 
 interface StationListProps {
   stations: Station[];
   searchQuery: string;
   onResetFilters: () => void;
+  userLocationId: UserLocationId;
+  nearestFreeStationId: string | null;
   selectedStationId: string;
   hoveredStationId: string | null;
   onHoverStation: (id: string | null) => void;
   onSelectStationAndOpen: (id: string) => void;
+  condition: ConditionMode;
   lang: Language;
 }
 
@@ -18,10 +22,13 @@ export function StationList({
   stations,
   searchQuery,
   onResetFilters,
+  userLocationId,
+  nearestFreeStationId,
   selectedStationId,
   hoveredStationId,
   onHoverStation,
   onSelectStationAndOpen,
+  condition,
   lang,
 }: StationListProps) {
   if (stations.length === 0) {
@@ -49,20 +56,31 @@ export function StationList({
         const totalCount = st.slots.length;
         const isZeroFree = freeCount === 0;
         const isLowOrWarning = st.isCheckOnArrival || freeCount <= 1;
+        const isNearest = st.id === nearestFreeStationId;
         const isActive = st.id === hoveredStationId || st.id === selectedStationId;
+        const prox = getStationProximity(st, userLocationId, condition);
 
         return (
           <div
             key={st.id}
             onMouseEnter={() => onHoverStation(st.id)}
             onMouseLeave={() => onHoverStation(null)}
-            className={`rounded-3xl bg-white/92 backdrop-blur-xl border p-6 lux-pink-shadow transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-5 ${
-              isActive
-                ? 'border-[var(--accent-pink)] ring-2 ring-[#EC4899]/15'
-                : 'border-[#F9D0E2] hover:border-[var(--accent-pink)]'
+            className={`rounded-3xl backdrop-blur-xl border p-6 lux-pink-shadow transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-5 ${
+              isNearest
+                ? 'bg-gradient-to-r from-white via-[#FFF5F8]/85 to-white border-[var(--accent-pink)] ring-2 ring-[#EC4899]/20'
+                : isActive
+                ? 'bg-white/92 border-[var(--accent-pink)] ring-2 ring-[#EC4899]/15'
+                : 'bg-white/92 border-[#F9D0E2] hover:border-[var(--accent-pink)]'
             }`}
           >
             <div className="space-y-2 min-w-0">
+              {isNearest && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#10B981] to-[#EC4899] text-white text-xs font-extrabold shadow-sm mb-1">
+                  <Zap className="w-3.5 h-3.5 fill-white" />
+                  {txt(T.map.nearest, lang)} • {prox.etaMins} {txt(T.s1.minsText, lang)}
+                </span>
+              )}
+
               <div className="flex flex-wrap items-center gap-2.5">
                 <h2 className="font-display text-2xl font-bold text-[#26131D] leading-tight">
                   {txt(st.name, lang)}
@@ -76,7 +94,7 @@ export function StationList({
               <p className="text-base font-medium text-[#6B525E] inline-flex items-center gap-1.5">
                 <MapPin className="w-4 h-4 text-[var(--accent-pink)] shrink-0" />
                 <span>
-                  {txt(st.area, lang)} • {st.distanceKm} km ({st.etaMins}{' '}
+                  {txt(st.area, lang)} • {prox.distanceKm} km ({prox.etaMins}{' '}
                   {txt(T.s1.minsText, lang)})
                 </span>
               </p>

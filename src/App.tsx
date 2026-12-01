@@ -26,7 +26,11 @@ import { CustomizeDrawer } from './components/CustomizeDrawer';
 import { DemoDrawer } from './components/DemoDrawer';
 import { HeroVideoBackground } from './components/HeroVideoBackground';
 import { StationList } from './components/StationList';
-import { JaipurMapSVG } from './components/JaipurMapSVG';
+import {
+  findNearestFreeStation,
+  JaipurMapSVG,
+  type UserLocationId,
+} from './components/JaipurMapSVG';
 import { StationDetail } from './components/StationDetail';
 import { PayAndStart } from './components/PayAndStart';
 import { LiveStatusAndInvoice } from './components/LiveStatusAndInvoice';
@@ -43,11 +47,12 @@ export function App() {
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
 
-  // Screen 1 local ephemeral search/filter/hover/video state
+  // Screen 1 local ephemeral search/filter/hover/video/location state
   const [searchQuery, setSearchQuery] = useState('');
   const [filterMode, setFilterMode] = useState<FilterMode>('all');
   const [hoveredStationId, setHoveredStationId] = useState<string | null>(null);
   const [videoPlaying, setVideoPlaying] = useState(true);
+  const [userLocationId, setUserLocationId] = useState<UserLocationId>('wtp');
 
   // Blob URLs stored ONLY in React state (never overflow localStorage!) & safely revoked
   const [customHeroVideoUrl, setCustomHeroVideoUrl] = useState<string | null>(null);
@@ -445,6 +450,7 @@ export function App() {
     setCustomPhotoUrls({});
     setSearchQuery('');
     setFilterMode('all');
+    setUserLocationId('wtp');
 
     const fresh = resetAllState();
     setAppState({ ...fresh, ...createDefaultState() });
@@ -481,6 +487,20 @@ export function App() {
     }
     return true;
   });
+
+  const nearestFreeStation = findNearestFreeStation(
+    filteredStations,
+    userLocationId,
+    condition
+  );
+
+  const handleChangeUserLocation = (nextLocId: UserLocationId) => {
+    setUserLocationId(nextLocId);
+    const nextNearest = findNearestFreeStation(filteredStations, nextLocId, condition);
+    if (nextNearest) {
+      handleFocusStation(nextNearest.id);
+    }
+  };
 
   const activeSlot =
     selectedStation.slots.find((s) => s.id === selectedSlotId && s.status === 'free') ??
@@ -585,10 +605,13 @@ export function App() {
                       setSearchQuery('');
                       setFilterMode('all');
                     }}
+                    userLocationId={userLocationId}
+                    nearestFreeStationId={nearestFreeStation?.id ?? null}
                     selectedStationId={selectedStationId}
                     hoveredStationId={hoveredStationId}
                     onHoverStation={setHoveredStationId}
                     onSelectStationAndOpen={handleSelectStationAndOpen}
+                    condition={condition}
                     lang={lang}
                   />
                 </div>
@@ -596,12 +619,17 @@ export function App() {
                 <div className="lg:col-span-5 lg:sticky lg:top-24">
                   <JaipurMapSVG
                     stations={filteredStations}
+                    userLocationId={userLocationId}
+                    onChangeUserLocation={handleChangeUserLocation}
+                    nearestFreeStation={nearestFreeStation}
                     selectedStationId={selectedStationId}
                     hoveredStationId={hoveredStationId}
-                    onSelectStation={handleFocusStation}
+                    onSelectStation={handleSelectStationAndOpen}
                     onHoverStation={setHoveredStationId}
+                    onBookNearest={handleSelectStationAndOpen}
                     condition={condition}
                     lang={lang}
+                    fidelity={fidelity}
                   />
                 </div>
               </div>
