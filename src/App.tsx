@@ -619,7 +619,7 @@ export function App() {
             />
 
             {/* 58 / 42 Frosted Glass Station List & Synced Map */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
               <div className="lg:col-span-7">
                 <StationList
                   stations={filteredStations}
