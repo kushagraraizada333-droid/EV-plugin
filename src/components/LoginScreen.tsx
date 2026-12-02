@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Briefcase, Car, Smartphone, Zap } from 'lucide-react';
+import { ArrowRight, Smartphone, Zap } from 'lucide-react';
 import type { Language, UserSession } from '../types';
 import { T, txt } from '../data/translations';
 
@@ -91,11 +91,11 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
       </svg>
 
       {/* Top-Right Language Switch Pill */}
-      <div className="fixed top-6 right-6 z-20 inline-flex rounded-full bg-white/90 backdrop-blur-md border border-[#F9D0E2] p-1 shadow-xs">
+      <div className="fixed top-6 right-6 z-20 inline-flex rounded-full bg-white/90 backdrop-blur-md border border-pink-100/90 p-1 shadow-xs">
         <button
           type="button"
           onClick={() => onSetLang('en')}
-          className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+          className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
             lang === 'en' ? 'bg-[var(--accent-pink)] text-white' : 'text-[#6B525E]'
           }`}
         >
@@ -104,7 +104,7 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
         <button
           type="button"
           onClick={() => onSetLang('hi')}
-          className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+          className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
             lang === 'hi' ? 'bg-[var(--accent-pink)] text-white' : 'text-[#6B525E]'
           }`}
         >
@@ -113,9 +113,9 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
       </div>
 
       {/* Centered Airy White Sign-In Card */}
-      <div className="relative z-10 max-w-md w-full p-9 rounded-3xl bg-white/92 backdrop-blur-xl border border-[#F9D0E2] lux-pink-shadow">
+      <div className="animate-fadeIn relative z-10 max-w-md w-full p-8 sm:p-9 rounded-3xl bg-white/95 backdrop-blur-xl border border-pink-100/90 lux-pink-shadow">
         <div className="flex flex-col items-center text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl bg-[#FCE7F3] border border-[#F9D0E2] flex items-center justify-center mb-3 relative">
+          <div className="w-14 h-14 rounded-2xl bg-[#FCE7F3] border border-pink-100/90 flex items-center justify-center mb-3 relative">
             <svg viewBox="0 0 40 40" className="w-9 h-9 text-[var(--accent-pink)]" fill="none" aria-hidden="true">
               <path
                 d="M7 35 L7 18 Q20 4 33 18 L33 35"
@@ -137,9 +137,9 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
-            <div className="flex items-center rounded-2xl border-2 border-[#F9D0E2] bg-[#FFF6F9] focus-within:border-[var(--accent-pink)] focus-within:bg-white transition px-4 h-14">
+            <div className="flex items-center rounded-2xl border-2 border-pink-100/90 bg-[#FFF6F9] focus-within:border-[var(--accent-pink)] focus-within:bg-white transition px-4 h-14">
               <Smartphone className="w-5 h-5 text-[var(--accent-pink)] mr-2.5 shrink-0" />
-              <span className="font-bold text-[#26131D] pr-3 border-r border-[#F9D0E2] mr-3">
+              <span className="font-bold text-[#26131D] pr-3 border-r border-pink-100/90 mr-3 tabular-nums">
                 +91
               </span>
               <input
@@ -150,7 +150,7 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
                 disabled={otpStep || isSubmitting}
                 aria-label={txt(T.login.mobilePlaceholder, lang)}
                 placeholder={txt(T.login.mobilePlaceholder, lang)}
-                className="w-full bg-transparent text-lg font-bold text-[#26131D] focus:outline-none"
+                className="w-full bg-transparent text-lg font-bold text-[#26131D] tabular-nums focus:outline-none"
               />
             </div>
             {phoneError && (
@@ -159,7 +159,7 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
           </div>
 
           {otpStep && (
-            <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2]">
+            <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90">
               <div className="flex items-center justify-between text-xs font-bold text-[#6B525E] mb-1.5">
                 <span>{txt(T.login.otpLabel, lang)}</span>
                 <button
@@ -181,7 +181,7 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
                 onChange={handleOtpChange}
                 disabled={isSubmitting}
                 aria-label={txt(T.login.otpLabel, lang)}
-                className="w-full h-11 rounded-xl border border-[#F9D0E2] bg-white text-center text-xl font-bold tracking-[0.45em] text-[#26131D] focus:outline-none focus:border-[var(--accent-pink)]"
+                className="w-full h-11 rounded-2xl border border-pink-100/90 bg-white text-center text-xl font-bold tracking-[0.45em] text-[#26131D] tabular-nums focus:outline-none focus:border-[var(--accent-pink)]"
               />
               {otpError && (
                 <p className="mt-1.5 text-xs font-bold text-[#EF4444]">{otpError}</p>
@@ -192,7 +192,7 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full h-14 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] disabled:opacity-75 text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 flex items-center justify-center gap-2 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+            className="w-full h-14 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] disabled:opacity-75 text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
           >
             <span>
               {isSubmitting
@@ -205,8 +205,8 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
           </button>
         </form>
 
-        {/* Two Clean 1-Click Quick-Entry Pills */}
-        <div className="grid grid-cols-2 gap-3 mt-7 pt-6 border-t border-[#F9D0E2]">
+        {/* Effortless 1-Click Demo Entry -> Triggers "Who is charging today?" Pop-Up */}
+        <div className="mt-6 pt-5 border-t border-pink-100/90">
           <button
             type="button"
             disabled={isSubmitting}
@@ -219,38 +219,9 @@ export function LoginScreen({ lang, onSetLang, onLoginSuccess }: LoginScreenProp
                 vehicleId: 'curvv',
               })
             }
-            className="p-3 rounded-2xl bg-[#FFF6F9] hover:bg-[#FCE7F3] border border-[#F9D0E2] text-left transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+            className="w-full h-12 rounded-full bg-[#FCE7F3]/75 hover:bg-[#FCE7F3] border border-pink-100/90 text-[#BE185D] font-bold text-sm flex items-center justify-center transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
           >
-            <div className="flex items-center gap-1.5 font-bold text-sm text-[#BE185D]">
-              <Car className="w-4 h-4 shrink-0" />
-              <span>{txt(T.login.carOwner, lang)}</span>
-            </div>
-            <p className="text-[11px] font-semibold text-[#6B525E] mt-1 truncate">
-              {txt(T.login.carOwnerSub, lang)}
-            </p>
-          </button>
-
-          <button
-            type="button"
-            disabled={isSubmitting}
-            onClick={() =>
-              onLoginSuccess({
-                name: 'Rajesh Kumar',
-                phone: '+91 98290 77402',
-                plateNumber: 'RJ-14 TA 0402',
-                driverType: 'fleet',
-                vehicleId: 'cab',
-              })
-            }
-            className="p-3 rounded-2xl bg-[#FFF6F9] hover:bg-[#FCE7F3] border border-[#F9D0E2] text-left transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
-          >
-            <div className="flex items-center gap-1.5 font-bold text-sm text-[#26131D]">
-              <Briefcase className="w-4 h-4 shrink-0 text-[var(--accent-pink)]" />
-              <span>{txt(T.login.fleetDriver, lang)}</span>
-            </div>
-            <p className="text-[11px] font-semibold text-[#6B525E] mt-1 truncate">
-              {txt(T.login.fleetDriverSub, lang)}
-            </p>
+            {txt(T.login.quickDemoBtn, lang)}
           </button>
         </div>
       </div>

@@ -20,6 +20,7 @@ import {
 } from './utils/chargingMath';
 import { createDefaultState, loadAppState, resetAllState, saveAppState } from './utils/storage';
 import { Navbar } from './components/Navbar';
+import { LoginScreen } from './components/LoginScreen';
 import { CustomizeDrawer } from './components/CustomizeDrawer';
 import { DemoDrawer } from './components/DemoDrawer';
 import { HeroBanner } from './components/HeroVideoBackground';
@@ -73,7 +74,7 @@ export function App() {
   const [appState, setAppState] = useState(loadAppState);
   const [selectedRole, setSelectedRole] = useState<ChargingRoleId | null>(loadSavedRole);
   const [roleModalOpen, setRoleModalOpen] = useState<boolean>(
-    () => !loadSavedRole() || !loadAppState().session
+    () => Boolean(loadAppState().session) && !loadSavedRole()
   );
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
@@ -87,13 +88,8 @@ export function App() {
   const [userLocationId, setUserLocationId] = useState<UserLocationId>('wtp');
 
   // Blob URLs stored ONLY in React state (never overflow localStorage!) & safely revoked
-  const [customHeroMedia, setCustomHeroMedia] = useState<{
-    url: string;
-    kind: 'image' | 'video';
-  } | null>(null);
   const [customPhotoUrls, setCustomPhotoUrls] = useState<Record<string, string>>({});
-  const objectUrlsRef = useRef<{ video: string | null; photos: Record<string, string> }>({
-    video: null,
+  const objectUrlsRef = useRef<{ photos: Record<string, string> }>({
     photos: {},
   });
 
@@ -146,9 +142,6 @@ export function App() {
   useEffect(() => {
     return () => {
       Object.values(toastTimersRef.current).forEach((timerId) => window.clearTimeout(timerId));
-      if (objectUrlsRef.current.video) {
-        URL.revokeObjectURL(objectUrlsRef.current.video);
-      }
       Object.values(objectUrlsRef.current.photos).forEach((url) => {
         URL.revokeObjectURL(url);
       });
@@ -247,6 +240,24 @@ export function App() {
     addToast(`${txt(T.roleModal.cards[role].pill, lang)} — ${txt(T.toasts.roleReady, lang)}`, 'emerald');
   };
 
+  const handleLoginSuccess = (nextSession: UserSession) => {
+    persistSavedRole(null);
+    setSelectedRole(null);
+    setFilterMode('all');
+    setAppState((prev) => ({
+      ...prev,
+      session: nextSession,
+      screen: 1,
+      prefs: {
+        ...prev.prefs,
+        vehicleId: nextSession.vehicleId,
+      },
+    }));
+    setRoleModalOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    addToast(txt(T.toasts.signedIn, lang), 'emerald');
+  };
+
   const handleOtpModalSuccess = (nextSession: UserSession) => {
     persistSavedRole('personal');
     setSelectedRole('personal');
@@ -268,21 +279,10 @@ export function App() {
   const handleLogout = () => {
     persistSavedRole(null);
     setSelectedRole(null);
-    setAppState((prev) => ({ ...prev, session: null }));
-    setRoleModalOpen(true);
+    setRoleModalOpen(false);
+    setAppState((prev) => ({ ...prev, session: null, screen: 1 }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
     addToast(txt(T.toasts.loggedOut, lang), 'pink');
-  };
-
-  const handleUploadHeroMedia = (file: File) => {
-    if (objectUrlsRef.current.video) {
-      URL.revokeObjectURL(objectUrlsRef.current.video);
-    }
-    const nextUrl = URL.createObjectURL(file);
-    objectUrlsRef.current.video = nextUrl;
-    const kind = file.type.startsWith('video/') ? 'video' : 'image';
-    setCustomHeroMedia({ url: nextUrl, kind });
-    addToast(txt(T.toasts.videoUploaded, lang), 'emerald');
   };
 
   const handleUploadPhotoFile = (photoId: string, file: File) => {
@@ -525,26 +525,35 @@ export function App() {
   };
 
   const handleResetDemo = () => {
-    if (objectUrlsRef.current.video) {
-      URL.revokeObjectURL(objectUrlsRef.current.video);
-      objectUrlsRef.current.video = null;
-    }
     Object.values(objectUrlsRef.current.photos).forEach((url) => URL.revokeObjectURL(url));
     objectUrlsRef.current.photos = {};
-    setCustomHeroMedia(null);
     setCustomPhotoUrls({});
     setSearchQuery('');
     setFilterMode('all');
     setUserLocationId('wtp');
     persistSavedRole(null);
     setSelectedRole(null);
+    setRoleModalOpen(false);
 
     const fresh = resetAllState();
     setAppState({ ...fresh, ...createDefaultState() });
-    setRoleModalOpen(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     addToast(txt(T.toasts.demoReset, lang), 'pink');
   };
+
+  // Step 1: Always start on the minimal Login Page when signed out (!isLoggedIn)
+  if (!session) {
+    return (
+      <>
+        <LoginScreen
+          lang={lang}
+          onSetLang={(nextLang) => setAppState((prev) => ({ ...prev, lang: nextLang }))}
+          onLoginSuccess={handleLoginSuccess}
+        />
+        <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+      </>
+    );
+  }
 
   // Filter Jaipur stations cleanly on Screen 1
   const filteredStations = stations.filter((st) => {
@@ -583,9 +592,7 @@ export function App() {
   return (
     <div
       data-fidelity={fidelity}
-      className={`wireframe-page min-h-screen overflow-x-clip text-[#26131D] flex flex-col ${
-        screen === 1 && fidelity !== 'lofi' ? 'bg-transparent' : 'bg-[#FFF6F9]'
-      }`}
+      className="wireframe-page min-h-screen overflow-x-clip bg-[#FFF6F9] text-[#26131D] flex flex-col"
     >
       <Navbar
         screen={screen}
@@ -613,15 +620,12 @@ export function App() {
               onSearchChange={setSearchQuery}
               filterMode={filterMode}
               onFilterChange={setFilterMode}
-              customMediaUrl={customHeroMedia?.url ?? null}
-              customMediaKind={customHeroMedia?.kind ?? null}
-              onSelectMediaFile={handleUploadHeroMedia}
               lang={lang}
               fidelity={fidelity}
             />
 
             {/* 58 / 42 Frosted Glass Station List & Synced Map */}
-            <div className="relative z-10 animate-fadeIn grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            <div className="animate-fadeIn grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
               <div className="lg:col-span-7">
                 <StationList
                   stations={filteredStations}

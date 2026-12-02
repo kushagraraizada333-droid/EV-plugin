@@ -24,6 +24,7 @@ export const T = {
     carOwnerSub: { en: 'Aarav • RJ-14 EV 4021', hi: 'आरव • RJ-14 EV 4021' },
     fleetDriver: { en: 'Fleet Driver', hi: 'फ़्लीट ड्राइवर' },
     fleetDriverSub: { en: 'Rajesh • Fleet #JP-402', hi: 'राजेश • फ़्लीट #JP-402' },
+    quickDemoBtn: { en: 'Quick Demo Login →', hi: 'त्वरित डेमो लॉगिन →' },
   },
 
   // Startup Welcome Role Modal ("Who is charging today?")
@@ -136,8 +137,8 @@ export const T = {
     },
     heroLocationTag: { en: 'Hawa Mahal • Jaipur', hi: 'हवा महल • जयपुर' },
     heroWireframeLabel: {
-      en: '[ HERO PHOTO: HAWA MAHAL, JAIPUR ]',
-      hi: '[ हीरो फोटो: हवा महल, जयपुर ]',
+      en: '[ IMAGE: HAWA MAHAL, JAIPUR ]',
+      hi: '[ इमेज: हवा महल, जयपुर ]',
     },
     swapMediaTooltip: {
       en: 'Swap hero photo or .mp4 clip',
