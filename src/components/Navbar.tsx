@@ -1,10 +1,13 @@
-import { LogOut, SlidersHorizontal, Sparkles, Zap } from 'lucide-react';
+import { ChevronDown, LogOut, SlidersHorizontal, Sparkles, Zap } from 'lucide-react';
 import type { Language, ScreenId } from '../types';
+import type { ChargingRoleId } from './RoleSelectModal';
 import { T, txt } from '../data/translations';
 
 interface NavbarProps {
   screen: ScreenId;
   onSelectScreen: (s: ScreenId) => void;
+  selectedRole: ChargingRoleId | null;
+  onOpenRoleSelect: () => void;
   lang: Language;
   onSetLang: (l: Language) => void;
   onOpenCustomize: () => void;
@@ -12,15 +15,27 @@ interface NavbarProps {
   onLogout: () => void;
 }
 
+const ROLE_EMOJI: Record<ChargingRoleId, string> = {
+  personal: '🚗',
+  fleet: '🚕',
+  highway: '🛣️',
+  senior: '✨',
+};
+
 export function Navbar({
   screen,
   onSelectScreen,
+  selectedRole,
+  onOpenRoleSelect,
   lang,
   onSetLang,
   onOpenCustomize,
   onOpenDemo,
   onLogout,
 }: NavbarProps) {
+  const activeRole: ChargingRoleId = selectedRole ?? 'personal';
+  const roleLabel = txt(T.roleModal.cards[activeRole].pill, lang);
+
   const navItems: { id: ScreenId; label: string }[] = [
     { id: 1, label: txt(T.tabs.t1, lang) },
     { id: 2, label: txt(T.tabs.t2, lang) },
@@ -79,8 +94,20 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Right: Language | Customize | Demo | Logout */}
+        {/* Right: Role Pill | Language | Customize | Demo | Logout */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenRoleSelect}
+            aria-label={txt(T.roleModal.switchRoleAria, lang)}
+            title={txt(T.roleModal.switchRoleAria, lang)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFF6F9] hover:bg-[#FCE7F3] border border-[#F9D0E2] text-xs font-bold text-[#26131D] hover:text-[#BE185D] transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+          >
+            <span aria-hidden="true">{ROLE_EMOJI[activeRole]}</span>
+            <span className="hidden md:inline">{roleLabel}</span>
+            <ChevronDown className="w-3.5 h-3.5 text-[#BE185D]" />
+          </button>
+
           <div className="inline-flex rounded-full border border-[#F9D0E2] bg-[#FFF6F9] p-0.5">
             <button
               type="button"

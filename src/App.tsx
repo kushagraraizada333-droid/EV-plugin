@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { MapPin, Search, X } from 'lucide-react';
 import type {
   ActiveCharge,
   BillReceipt,
@@ -20,11 +19,11 @@ import {
   getFreeSlotsCount,
 } from './utils/chargingMath';
 import { createDefaultState, loadAppState, resetAllState, saveAppState } from './utils/storage';
-import { LoginScreen } from './components/LoginScreen';
 import { Navbar } from './components/Navbar';
 import { CustomizeDrawer } from './components/CustomizeDrawer';
 import { DemoDrawer } from './components/DemoDrawer';
-import { HeroVideoBackground } from './components/HeroVideoBackground';
+import { HeroBanner } from './components/HeroVideoBackground';
+import { RoleSelectModal, type ChargingRoleId } from './components/RoleSelectModal';
 import { StationList } from './components/StationList';
 import {
   findNearestFreeStation,
@@ -36,6 +35,34 @@ import { PayAndStart } from './components/PayAndStart';
 import { LiveStatusAndInvoice } from './components/LiveStatusAndInvoice';
 import { ToastContainer } from './components/ToastContainer';
 
+const ROLE_STORAGE_KEY = 'evplugin_jaipur_role_v1';
+
+function loadSavedRole(): ChargingRoleId | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    const raw = window.localStorage.getItem(ROLE_STORAGE_KEY);
+    if (raw === 'personal' || raw === 'fleet' || raw === 'highway' || raw === 'senior') {
+      return raw;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function persistSavedRole(role: ChargingRoleId | null): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    if (role) {
+      window.localStorage.setItem(ROLE_STORAGE_KEY, role);
+    } else {
+      window.localStorage.removeItem(ROLE_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage restrictions
+  }
+}
+
 const SHADE_COLORS: Record<PinkShadeId, { primary: string; hover: string }> = {
   blossom: { primary: '#ec4899', hover: '#db2777' },
   rose: { primary: '#f43f5e', hover: '#e11d48' },
@@ -44,18 +71,26 @@ const SHADE_COLORS: Record<PinkShadeId, { primary: string; hover: string }> = {
 
 export function App() {
   const [appState, setAppState] = useState(loadAppState);
+  const [selectedRole, setSelectedRole] = useState<ChargingRoleId | null>(loadSavedRole);
+  const [roleModalOpen, setRoleModalOpen] = useState<boolean>(
+    () => !loadSavedRole() || !loadAppState().session
+  );
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
 
-  // Screen 1 local ephemeral search/filter/hover/video/location state
+  // Screen 1 local ephemeral search/filter/hover/location state
   const [searchQuery, setSearchQuery] = useState('');
-  const [filterMode, setFilterMode] = useState<FilterMode>('all');
+  const [filterMode, setFilterMode] = useState<FilterMode>(() =>
+    loadSavedRole() === 'highway' ? 'highway' : 'all'
+  );
   const [hoveredStationId, setHoveredStationId] = useState<string | null>(null);
-  const [videoPlaying, setVideoPlaying] = useState(true);
   const [userLocationId, setUserLocationId] = useState<UserLocationId>('wtp');
 
   // Blob URLs stored ONLY in React state (never overflow localStorage!) & safely revoked
-  const [customHeroVideoUrl, setCustomHeroVideoUrl] = useState<string | null>(null);
+  const [customHeroMedia, setCustomHeroMedia] = useState<{
+    url: string;
+    kind: 'image' | 'video';
+  } | null>(null);
   const [customPhotoUrls, setCustomPhotoUrls] = useState<Record<string, string>>({});
   const objectUrlsRef = useRef<{ video: string | null; photos: Record<string, string> }>({
     video: null,
@@ -168,7 +203,55 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleLoginSuccess = (nextSession: UserSession) => {
+  const handleSelectRole = (role: ChargingRoleId) => {
+    persistSavedRole(role);
+    setSelectedRole(role);
+    setRoleModalOpen(false);
+
+    const nextSession: UserSession =
+      role === 'fleet'
+        ? {
+            name: 'Rajesh Kumar',
+            phone: '+91 98290 77402',
+            plateNumber: 'RJ-14 TA 0402',
+            driverType: 'fleet',
+            vehicleId: 'cab',
+          }
+        : {
+            name: 'Aarav Sharma',
+            phone: '+91 98290 14021',
+            plateNumber: 'RJ-14 EV 4021',
+            driverType: 'personal',
+            vehicleId: 'curvv',
+          };
+
+    setFilterMode(role === 'highway' ? 'highway' : 'all');
+
+    setAppState((prev) => {
+      const nh48 = prev.stations.find((s) => s.id === 'nh48');
+      const nh48Slot = nh48 ? getFirstFreeSlot(nh48) : null;
+      return {
+        ...prev,
+        session: nextSession,
+        selectedStationId: role === 'highway' && nh48 ? 'nh48' : prev.selectedStationId,
+        selectedSlotId:
+          role === 'highway' && nh48Slot ? nh48Slot.id : prev.selectedSlotId,
+        prefs: {
+          ...prev.prefs,
+          vehicleId: nextSession.vehicleId,
+          textSize: role === 'senior' ? 'xlarge' : 'large',
+        },
+      };
+    });
+
+    addToast(`${txt(T.roleModal.cards[role].pill, lang)} — ${txt(T.toasts.roleReady, lang)}`, 'emerald');
+  };
+
+  const handleOtpModalSuccess = (nextSession: UserSession) => {
+    persistSavedRole('personal');
+    setSelectedRole('personal');
+    setRoleModalOpen(false);
+    setFilterMode('all');
     setAppState((prev) => ({
       ...prev,
       session: nextSession,
@@ -183,19 +266,22 @@ export function App() {
   };
 
   const handleLogout = () => {
+    persistSavedRole(null);
+    setSelectedRole(null);
     setAppState((prev) => ({ ...prev, session: null }));
+    setRoleModalOpen(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     addToast(txt(T.toasts.loggedOut, lang), 'pink');
   };
 
-  const handleUploadVideoFile = (file: File) => {
+  const handleUploadHeroMedia = (file: File) => {
     if (objectUrlsRef.current.video) {
       URL.revokeObjectURL(objectUrlsRef.current.video);
     }
     const nextUrl = URL.createObjectURL(file);
     objectUrlsRef.current.video = nextUrl;
-    setCustomHeroVideoUrl(nextUrl);
-    setVideoPlaying(true);
+    const kind = file.type.startsWith('video/') ? 'video' : 'image';
+    setCustomHeroMedia({ url: nextUrl, kind });
     addToast(txt(T.toasts.videoUploaded, lang), 'emerald');
   };
 
@@ -445,31 +531,20 @@ export function App() {
     }
     Object.values(objectUrlsRef.current.photos).forEach((url) => URL.revokeObjectURL(url));
     objectUrlsRef.current.photos = {};
-    setCustomHeroVideoUrl(null);
+    setCustomHeroMedia(null);
     setCustomPhotoUrls({});
     setSearchQuery('');
     setFilterMode('all');
     setUserLocationId('wtp');
+    persistSavedRole(null);
+    setSelectedRole(null);
 
     const fresh = resetAllState();
     setAppState({ ...fresh, ...createDefaultState() });
+    setRoleModalOpen(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     addToast(txt(T.toasts.demoReset, lang), 'pink');
   };
-
-  // Show minimal centered Login Screen when signed out
-  if (!session) {
-    return (
-      <>
-        <LoginScreen
-          lang={lang}
-          onSetLang={(nextLang) => setAppState((prev) => ({ ...prev, lang: nextLang }))}
-          onLoginSuccess={handleLoginSuccess}
-        />
-        <ToastContainer toasts={toasts} onDismiss={dismissToast} />
-      </>
-    );
-  }
 
   // Filter Jaipur stations cleanly on Screen 1
   const filteredStations = stations.filter((st) => {
@@ -513,6 +588,8 @@ export function App() {
       <Navbar
         screen={screen}
         onSelectScreen={navigateScreen}
+        selectedRole={selectedRole}
+        onOpenRoleSelect={() => setRoleModalOpen(true)}
         lang={lang}
         onSetLang={(nextLang) => setAppState((prev) => ({ ...prev, lang: nextLang }))}
         onOpenCustomize={() => {
@@ -528,144 +605,56 @@ export function App() {
 
       <main className="flex-1 w-full">
         {screen === 1 && (
-          <div className="relative min-h-[calc(100vh-5rem)] w-full overflow-hidden">
-            <HeroVideoBackground
-              customVideoUrl={customHeroVideoUrl}
-              videoPlaying={videoPlaying}
-              onTogglePlay={() => setVideoPlaying((p) => !p)}
-              onSelectVideoFile={handleUploadVideoFile}
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-20 space-y-8">
+            <HeroBanner
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+              filterMode={filterMode}
+              onFilterChange={setFilterMode}
+              customMediaUrl={customHeroMedia?.url ?? null}
+              customMediaKind={customHeroMedia?.kind ?? null}
+              onSelectMediaFile={handleUploadHeroMedia}
               lang={lang}
               fidelity={fidelity}
             />
 
-            <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-20 space-y-8">
-              {/* Hero Header + Instant Search Bar + 3 Filter Pills */}
-              <section className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                  <div
-                    className={`max-w-3xl transition ${
-                      fidelity === 'lofi'
-                        ? ''
-                        : 'rounded-3xl bg-[#2A101E]/32 backdrop-blur-[3px] border border-white/15 px-5 py-4 sm:px-7 sm:py-5 shadow-lg shadow-[#2A101E]/15'
-                    }`}
-                  >
-                    <h1
-                      className={`font-display text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1] ${
-                        fidelity === 'lofi'
-                          ? 'text-zinc-900'
-                          : 'text-white drop-shadow-[0_2px_10px_rgba(38,19,29,0.7)]'
-                      }`}
-                    >
-                      {txt(T.s1.heroTitle, lang)}
-                    </h1>
-                    <p
-                      className={`text-lg sm:text-[19px] font-medium mt-3 ${
-                        fidelity === 'lofi'
-                          ? 'text-zinc-700'
-                          : 'text-[#FFF1F6] drop-shadow-[0_1px_8px_rgba(38,19,29,0.75)]'
-                      }`}
-                    >
-                      {txt(T.s1.heroSub, lang)}
-                    </p>
-                  </div>
+            {/* 58 / 42 Frosted Glass Station List & Synced Map */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+              <div className="lg:col-span-7">
+                <StationList
+                  stations={filteredStations}
+                  searchQuery={searchQuery}
+                  onResetFilters={() => {
+                    setSearchQuery('');
+                    setFilterMode('all');
+                  }}
+                  userLocationId={userLocationId}
+                  nearestFreeStationId={nearestFreeStation?.id ?? null}
+                  selectedStationId={selectedStationId}
+                  hoveredStationId={hoveredStationId}
+                  onHoverStation={setHoveredStationId}
+                  onSelectStationAndOpen={handleSelectStationAndOpen}
+                  condition={condition}
+                  lang={lang}
+                  fidelity={fidelity}
+                />
+              </div>
 
-                  <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
-                    {fidelity === 'lofi' ? (
-                      <div className="px-4 py-2.5 rounded-2xl border-2 border-dashed border-zinc-800 bg-white text-xs font-extrabold tracking-wider text-zinc-900">
-                        {txt(T.s1.heroWireframeLabel, lang)}
-                      </div>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/88 backdrop-blur-md border border-[#F9D0E2] text-xs font-bold text-[#BE185D] shadow-sm">
-                        <MapPin className="w-3.5 h-3.5 text-[var(--accent-pink)]" />
-                        <span>{txt(T.s1.heroLocationTag, lang)}</span>
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex-1 min-w-[280px] flex items-center bg-white/92 backdrop-blur-xl rounded-full border border-[#F9D0E2] px-5 h-14 shadow-sm focus-within:border-[var(--accent-pink)] transition">
-                    <Search className="w-5 h-5 text-[var(--accent-pink)] mr-3 shrink-0" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder={txt(T.s1.searchPlaceholder, lang)}
-                      aria-label={txt(T.s1.searchPlaceholder, lang)}
-                      className="w-full bg-transparent text-base font-medium text-[#26131D] placeholder:text-[#6B525E]/70 focus:outline-none"
-                    />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setSearchQuery('')}
-                        aria-label={txt(T.s1.clearSearch, lang)}
-                        className="p-1.5 rounded-full hover:bg-[#FCE7F3] text-[#6B525E] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    {(['all', 'freeNow', 'highway'] as FilterMode[]).map((f) => {
-                      const active = filterMode === f;
-                      return (
-                        <button
-                          key={f}
-                          type="button"
-                          onClick={() => setFilterMode(f)}
-                          className={`px-5 h-12 rounded-full text-sm font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
-                            active
-                              ? 'bg-[var(--accent-pink)] text-white shadow-md shadow-[#EC4899]/25'
-                              : 'bg-white/92 backdrop-blur-md text-[#6B525E] border border-[#F9D0E2] hover:bg-[#FCE7F3] hover:text-[#BE185D]'
-                          }`}
-                        >
-                          {txt(T.s1.filters[f], lang)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </section>
-
-              {/* 58 / 42 Frosted Glass Station List & Synced Map */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-                <div className="lg:col-span-7">
-                  <StationList
-                    stations={filteredStations}
-                    searchQuery={searchQuery}
-                    onResetFilters={() => {
-                      setSearchQuery('');
-                      setFilterMode('all');
-                    }}
-                    userLocationId={userLocationId}
-                    nearestFreeStationId={nearestFreeStation?.id ?? null}
-                    selectedStationId={selectedStationId}
-                    hoveredStationId={hoveredStationId}
-                    onHoverStation={setHoveredStationId}
-                    onSelectStationAndOpen={handleSelectStationAndOpen}
-                    condition={condition}
-                    lang={lang}
-                    fidelity={fidelity}
-                  />
-                </div>
-
-                <div className="lg:col-span-5 lg:sticky lg:top-24">
-                  <JaipurMapSVG
-                    stations={filteredStations}
-                    userLocationId={userLocationId}
-                    onChangeUserLocation={handleChangeUserLocation}
-                    nearestFreeStation={nearestFreeStation}
-                    selectedStationId={selectedStationId}
-                    hoveredStationId={hoveredStationId}
-                    onSelectStation={handleSelectStationAndOpen}
-                    onHoverStation={setHoveredStationId}
-                    onBookNearest={handleSelectStationAndOpen}
-                    condition={condition}
-                    lang={lang}
-                    fidelity={fidelity}
-                  />
-                </div>
+              <div className="lg:col-span-5 lg:sticky lg:top-24">
+                <JaipurMapSVG
+                  stations={filteredStations}
+                  userLocationId={userLocationId}
+                  onChangeUserLocation={handleChangeUserLocation}
+                  nearestFreeStation={nearestFreeStation}
+                  selectedStationId={selectedStationId}
+                  hoveredStationId={hoveredStationId}
+                  onSelectStation={handleSelectStationAndOpen}
+                  onHoverStation={setHoveredStationId}
+                  onBookNearest={handleSelectStationAndOpen}
+                  condition={condition}
+                  lang={lang}
+                  fidelity={fidelity}
+                />
               </div>
             </div>
           </div>
@@ -712,7 +701,7 @@ export function App() {
             slotNumber={activeSlot.slotNumber}
             vehicle={vehicle}
             targetPercent={prefs.targetPercent}
-            driverType={session.driverType}
+            driverType={session?.driverType ?? 'personal'}
             condition={condition}
             lang={lang}
             fidelity={fidelity}
@@ -771,6 +760,17 @@ export function App() {
         }
         onSwitchToLogin={handleLogout}
         onResetDemo={handleResetDemo}
+      />
+
+      <RoleSelectModal
+        open={roleModalOpen}
+        canDismiss={Boolean(selectedRole && session)}
+        selectedRole={selectedRole}
+        lang={lang}
+        onSetLang={(nextLang) => setAppState((prev) => ({ ...prev, lang: nextLang }))}
+        onSelectRole={handleSelectRole}
+        onOtpSuccess={handleOtpModalSuccess}
+        onClose={() => setRoleModalOpen(false)}
       />
 
       <ToastContainer toasts={toasts} onDismiss={dismissToast} />

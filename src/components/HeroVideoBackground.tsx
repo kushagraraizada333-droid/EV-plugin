@@ -1,94 +1,144 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play, Upload } from 'lucide-react';
-import type { FidelityMode, Language } from '../types';
+import { Camera, MapPin, Pause, Play, Search, X } from 'lucide-react';
+import type { FidelityMode, FilterMode, Language } from '../types';
 import { T, txt } from '../data/translations';
 
-interface HeroVideoBackgroundProps {
-  customVideoUrl: string | null;
-  videoPlaying: boolean;
-  onTogglePlay: () => void;
-  onSelectVideoFile: (file: File) => void;
+export interface HeroBannerProps {
+  searchQuery: string;
+  onSearchChange: (q: string) => void;
+  filterMode: FilterMode;
+  onFilterChange: (f: FilterMode) => void;
+  customMediaUrl: string | null;
+  customMediaKind: 'image' | 'video' | null;
+  onSelectMediaFile: (file: File) => void;
   lang: Language;
   fidelity?: FidelityMode;
 }
 
-export function HeroVideoBackground({
-  customVideoUrl,
-  videoPlaying,
-  onTogglePlay,
-  onSelectVideoFile,
+export function HeroBanner({
+  searchQuery,
+  onSearchChange,
+  filterMode,
+  onFilterChange,
+  customMediaUrl,
+  customMediaKind,
+  onSelectMediaFile,
   lang,
   fidelity = 'hifi',
-}: HeroVideoBackgroundProps) {
+}: HeroBannerProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [videoFailed, setVideoFailed] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(true);
+  const [mediaFailed, setMediaFailed] = useState(false);
 
   const isLofi = fidelity === 'lofi';
+  const showCustomVideo = Boolean(customMediaUrl && customMediaKind === 'video' && !mediaFailed);
 
   useEffect(() => {
-    setVideoFailed(false);
-  }, [customVideoUrl]);
+    setMediaFailed(false);
+    setVideoPlaying(true);
+  }, [customMediaUrl]);
 
   useEffect(() => {
     const el = videoRef.current;
-    if (!el || !customVideoUrl || videoFailed || isLofi) return;
+    if (!el || !showCustomVideo || isLofi) return;
     if (videoPlaying) {
       el.play().catch(() => {});
     } else {
       el.pause();
     }
-  }, [videoPlaying, customVideoUrl, videoFailed, isLofi]);
+  }, [videoPlaying, showCustomVideo, isLofi]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    onSelectVideoFile(file);
+    onSelectMediaFile(file);
     e.target.value = '';
   };
 
   return (
-    <>
-      {isLofi ? (
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] sm:h-[540px] lg:h-[620px] z-0 bg-zinc-100 border-b-2 border-dashed border-zinc-500 overflow-hidden"
-          aria-hidden="true"
-        >
-          <div className="absolute inset-4 rounded-3xl border-2 border-dashed border-zinc-400">
-            <svg
-              viewBox="0 0 1200 500"
-              className="w-full h-full opacity-35"
-              preserveAspectRatio="none"
-            >
-              <line
-                x1="0"
-                y1="0"
-                x2="1200"
-                y2="500"
-                stroke="#71717A"
-                strokeWidth="1.5"
-                strokeDasharray="8 8"
-              />
-              <line
-                x1="1200"
-                y1="0"
-                x2="0"
-                y2="500"
-                stroke="#71717A"
-                strokeWidth="1.5"
-                strokeDasharray="8 8"
-              />
-            </svg>
+    <section
+      className={`rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-[56fr_44fr] ${
+        isLofi
+          ? 'bg-white border-2 border-dashed border-zinc-900'
+          : 'bg-white border border-pink-100 shadow-sm'
+      }`}
+    >
+      {/* Left Column (56%): Clean Light-Pink Surface with Headline, Subtitle, Search & Filters */}
+      <div
+        className={`p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-5 ${
+          isLofi
+            ? 'bg-zinc-50'
+            : 'bg-gradient-to-br from-[#FFF6F9] via-white to-[#FCE7F3]/55'
+        }`}
+      >
+        <div>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#26131D] tracking-tight leading-[1.12]">
+            {txt(T.s1.heroTitle, lang)}
+          </h1>
+          <p className="text-base sm:text-[17px] text-[#6B525E] font-medium mt-2.5">
+            {txt(T.s1.heroSub, lang)}
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <div className="w-full flex items-center bg-white rounded-full border border-[#F9D0E2] px-4 sm:px-5 h-13 shadow-xs focus-within:border-[var(--accent-pink)] transition">
+            <Search className="w-5 h-5 text-[var(--accent-pink)] mr-3 shrink-0" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder={txt(T.s1.searchPlaceholder, lang)}
+              aria-label={txt(T.s1.searchPlaceholder, lang)}
+              className="w-full bg-transparent text-sm sm:text-base font-medium text-[#26131D] placeholder:text-[#6B525E]/70 focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => onSearchChange('')}
+                aria-label={txt(T.s1.clearSearch, lang)}
+                className="p-1.5 rounded-full hover:bg-[#FCE7F3] text-[#6B525E] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {(['all', 'freeNow', 'highway'] as FilterMode[]).map((f) => {
+              const active = filterMode === f;
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => onFilterChange(f)}
+                  className={`px-4 sm:px-5 h-10 rounded-full text-sm font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                    active
+                      ? 'bg-[var(--accent-pink)] text-white shadow-sm shadow-[#EC4899]/25'
+                      : 'bg-white text-[#6B525E] border border-[#F9D0E2] hover:bg-[#FCE7F3] hover:text-[#BE185D]'
+                  }`}
+                >
+                  {txt(T.s1.filters[f], lang)}
+                </button>
+              );
+            })}
           </div>
         </div>
+      </div>
+
+      {/* Right Column (44%): Razor-Sharp Hawa Mahal Showcase (Zero Blur / Zero Wash / Zero Zoom) */}
+      {isLofi ? (
+        <div className="min-h-[300px] max-h-[360px] h-full bg-zinc-100 border-t-2 lg:border-t-0 lg:border-l-2 border-dashed border-zinc-900 flex flex-col items-center justify-center p-6 text-center gap-3">
+          <div className="px-4 py-2.5 rounded-2xl border-2 border-dashed border-zinc-900 bg-white text-xs sm:text-sm font-extrabold tracking-wider text-zinc-900">
+            {txt(T.s1.heroWireframeLabel, lang)}
+          </div>
+          <span className="text-xs font-bold text-zinc-700">
+            {txt(T.s1.heroLocationTag, lang)}
+          </span>
+        </div>
       ) : (
-        <div
-          className={`pointer-events-none absolute inset-x-0 top-0 h-[500px] sm:h-[620px] lg:h-[780px] z-0 overflow-hidden ${
-            videoPlaying ? '' : 'hero-paused'
-          }`}
-          aria-hidden="true"
-        >
-          {customVideoUrl && !videoFailed ? (
+        <div className="relative min-h-[300px] max-h-[360px] w-full h-full overflow-hidden bg-[#1A0D14]">
+          {showCustomVideo && customMediaUrl ? (
             <video
               ref={videoRef}
               autoPlay
@@ -96,51 +146,70 @@ export function HeroVideoBackground({
               muted
               playsInline
               poster="/hawa.jpg"
-              src={customVideoUrl}
-              onError={() => setVideoFailed(true)}
-              className="w-full h-full object-cover object-center"
+              src={customMediaUrl}
+              onError={() => setMediaFailed(true)}
+              className="w-full h-full min-h-[300px] max-h-[360px] object-cover object-center"
             />
           ) : (
             <img
-              src="/hawa.jpg"
-              alt=""
-              className="w-full h-full object-cover object-center animate-[kenburns_22s_ease-in-out_infinite_alternate]"
+              src={
+                customMediaUrl && customMediaKind === 'image' && !mediaFailed
+                  ? customMediaUrl
+                  : '/hawa.jpg'
+              }
+              alt={txt(T.s1.heroLocationTag, lang)}
+              onError={() => setMediaFailed(true)}
+              className="w-full h-full min-h-[300px] max-h-[360px] object-cover object-center"
             />
           )}
 
-          {/* Soft light-pink-to-dusk gradient scrim blending seamlessly into Station List & Map below */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#2A101E]/45 via-[#FCE7F3]/55 to-[#FFF6F9]" />
+          {/* Minimal bottom-only dark gradient covering ~15% height so monument remains 100% crisp */}
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[15%] min-h-[48px] bg-gradient-to-t from-black/45 via-transparent to-transparent"
+            aria-hidden="true"
+          />
+
+          {/* Subtle bottom-left badge */}
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 border border-white/20 text-xs font-bold text-white">
+            <MapPin className="w-3.5 h-3.5 text-[#F9A8D4]" />
+            <span>{txt(T.s1.heroLocationTag, lang)}</span>
+          </span>
+
+          {/* Discreet top-right swap icon (plus Play/Pause only when .mp4 clip is loaded) */}
+          <div className="print:hidden absolute top-3 right-3 flex items-center gap-1.5">
+            {showCustomVideo && (
+              <button
+                type="button"
+                onClick={() => setVideoPlaying((p) => !p)}
+                aria-label={videoPlaying ? txt(T.s1.pause, lang) : txt(T.s1.play, lang)}
+                className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/25 text-white flex items-center justify-center transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+              >
+                {videoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              aria-label={txt(T.s1.swapMediaTooltip, lang)}
+              title={txt(T.s1.swapMediaTooltip, lang)}
+              className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/25 text-white flex items-center justify-center transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+            >
+              <Camera className="w-4 h-4" />
+            </button>
+          </div>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*,video/mp4,video/webm"
+            onChange={handleFileChange}
+            className="hidden"
+          />
         </div>
       )}
-
-      {/* Discreet Frosted Video Controls */}
-      <div className="print:hidden fixed bottom-5 left-5 z-30 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={onTogglePlay}
-          aria-label={videoPlaying ? txt(T.s1.pause, lang) : txt(T.s1.play, lang)}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 hover:bg-white backdrop-blur-md border border-[#F9D0E2] text-xs font-bold text-[#6B525E] shadow-sm cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
-        >
-          {videoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          <span>{videoPlaying ? txt(T.s1.pause, lang) : txt(T.s1.play, lang)}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 hover:bg-white backdrop-blur-md border border-[#F9D0E2] text-xs font-bold text-[#BE185D] shadow-sm cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
-        >
-          <Upload className="w-3.5 h-3.5" />
-          <span>{txt(T.s1.uploadVideo, lang)}</span>
-        </button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="video/mp4,video/webm"
-          onChange={handleFileChange}
-          className="hidden"
-        />
-      </div>
-    </>
+    </section>
   );
 }
+
+export { HeroBanner as HeroVideoBackground };

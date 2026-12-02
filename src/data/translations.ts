@@ -26,6 +26,61 @@ export const T = {
     fleetDriverSub: { en: 'Rajesh • Fleet #JP-402', hi: 'राजेश • फ़्लीट #JP-402' },
   },
 
+  // Startup Welcome Role Modal ("Who is charging today?")
+  roleModal: {
+    heading: { en: 'Who is charging today?', hi: 'आज कौन चार्ज कर रहा है?' },
+    helper: {
+      en: 'Pick one so we can set up the best view for you.',
+      hi: 'अपना विकल्प चुनें ताकि हम आपके लिए सबसे सही व्यू सेट कर सकें।',
+    },
+    otpLink: {
+      en: 'Or sign in with Mobile OTP →',
+      hi: 'या मोबाइल OTP से साइन इन करें →',
+    },
+    backToRoles: {
+      en: '← Back to quick options',
+      hi: '← त्वरित विकल्पों पर वापस जाएं',
+    },
+    switchRoleAria: {
+      en: 'Switch charging role',
+      hi: 'चार्जिंग भूमिका बदलें',
+    },
+    cards: {
+      personal: {
+        title: { en: 'Personal Car Owner', hi: 'पर्सनल कार मालिक' },
+        sub: {
+          en: 'Daily Jaipur city drives • Direct UPI payment',
+          hi: 'जयपुर शहर की रोज़ाना ड्राइव • सीधा UPI पेमेंट',
+        },
+        pill: { en: 'Car Owner', hi: 'कार मालिक' },
+      },
+      fleet: {
+        title: { en: 'Cab / Fleet Driver', hi: 'कैब / फ़्लीट ड्राइवर' },
+        sub: {
+          en: 'Fast shift charging • Direct company billing (₹0 wallet)',
+          hi: 'तेज़ शिफ्ट चार्जिंग • सीधा कंपनी बिलिंग (₹0 वॉलेट)',
+        },
+        pill: { en: 'Fleet Driver', hi: 'फ़्लीट ड्राइवर' },
+      },
+      highway: {
+        title: { en: 'Highway / Family Trip', hi: 'हाईवे / फ़ैमिली ट्रिप' },
+        sub: {
+          en: 'Delhi–Jaipur NH-48 • Highlights shaded hubs & lounges',
+          hi: 'दिल्ली–जयपुर NH-48 • शेड वाले हब व लाउंज हाइलाइट',
+        },
+        pill: { en: 'Highway Trip', hi: 'हाईवे ट्रिप' },
+      },
+      senior: {
+        title: { en: 'First-Time / Senior EV Owner', hi: 'पहली बार / सीनियर EV मालिक' },
+        sub: {
+          en: 'Extra-large text & super simple step-by-step view',
+          hi: 'बड़े अक्षर और बेहद आसान स्टेप-बाय-स्टेप व्यू',
+        },
+        pill: { en: 'Senior / Easy', hi: 'आसान / बड़ा व्यू' },
+      },
+    },
+  },
+
   // Navbar Tabs & Controls
   tabs: {
     t1: { en: '1. Stations', hi: '1. स्टेशन' },
@@ -76,13 +131,17 @@ export const T = {
   s1: {
     heroTitle: { en: 'Fast EV Charging Across Jaipur.', hi: 'जयपुर भर में तेज़ EV चार्जिंग।' },
     heroSub: {
-      en: 'Pick a station below to check live slots, book in seconds, and pay directly with UPI.',
-      hi: 'नीचे स्टेशन चुनें, लाइव स्लॉट देखें, सेकंडों में बुक करें और सीधे UPI से भुगतान करें।',
+      en: 'Pick a station below to check live slots, book in seconds, and pay with UPI.',
+      hi: 'नीचे स्टेशन चुनें, लाइव स्लॉट देखें, सेकंडों में बुक करें और UPI से भुगतान करें।',
     },
     heroLocationTag: { en: 'Hawa Mahal • Jaipur', hi: 'हवा महल • जयपुर' },
     heroWireframeLabel: {
-      en: '[ HERO IMAGE: HAWA MAHAL, JAIPUR ]',
-      hi: '[ हीरो इमेज: हवा महल, जयपुर ]',
+      en: '[ HERO PHOTO: HAWA MAHAL, JAIPUR ]',
+      hi: '[ हीरो फोटो: हवा महल, जयपुर ]',
+    },
+    swapMediaTooltip: {
+      en: 'Swap hero photo or .mp4 clip',
+      hi: 'हीरो फोटो या .mp4 क्लिप बदलें',
     },
     searchPlaceholder: {
       en: 'Search Malviya Nagar, C-Scheme, Vaishali Nagar, NH-48...',
@@ -329,7 +388,7 @@ export const T = {
     slotBlocked: { en: 'Slot updated cleanly.', hi: 'स्लॉट स्थिति अपडेट हो गई।' },
     switchedHub: { en: 'Switched station cleanly.', hi: 'स्टेशन बदल दिया गया।' },
     reviewAdded: { en: 'Review added live!', hi: 'समीक्षा लाइव जुड़ गई!' },
-    videoUploaded: { en: 'Jaipur video updated!', hi: 'जयपुर वीडियो अपडेट हो गया!' },
+    videoUploaded: { en: 'Hero media updated!', hi: 'हीरो मीडिया अपडेट हो गया!' },
     photoUploaded: { en: 'Station photo updated!', hi: 'स्टेशन फोटो अपडेट हो गई!' },
     chargingDone: { en: 'Payment complete • Receipt ready!', hi: 'भुगतान पूरा • रसीद तैयार!' },
     whatsappCopied: { en: 'Receipt summary copied for WhatsApp!', hi: 'WhatsApp के लिए रसीद कॉपी हो गई!' },
@@ -337,6 +396,7 @@ export const T = {
       en: 'UPI ID copied: evpluginjaipur@upi',
       hi: 'UPI आईडी कॉपी हो गई: evpluginjaipur@upi',
     },
+    roleReady: { en: 'View set up for you!', hi: 'आपका व्यू तैयार है!' },
     demoReset: { en: 'Demo reset to fresh Jaipur state.', hi: 'डेमो नई स्थिति में रीसेट हो गया।' },
   },
 } as const;
