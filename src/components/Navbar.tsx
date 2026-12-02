@@ -46,16 +46,16 @@ export function Navbar({
 
   return (
     <header className="print:hidden sticky top-0 z-40 w-full h-20 bg-white/90 backdrop-blur-xl border-b border-pink-100">
-      <div className="max-w-[1360px] mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <div className="max-w-[1360px] mx-auto px-4 lg:px-6 h-20 flex items-center justify-between gap-2 xl:gap-3">
         {/* Brand Logo -> Screen 1 */}
         <button
           type="button"
           onClick={() => onSelectScreen(1)}
           aria-label="EVPluginJaipur Home"
-          className="flex items-center gap-2.5 text-left shrink-0 cursor-pointer group rounded-2xl transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
+          className="flex items-center gap-2 text-left shrink-0 cursor-pointer group rounded-2xl transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
         >
-          <div className="w-10 h-10 rounded-2xl bg-[#FCE7F3] border border-pink-100/90 flex items-center justify-center relative group-hover:scale-105 transition-transform duration-200">
-            <svg viewBox="0 0 36 36" className="w-7 h-7 text-[var(--accent-pink)]" fill="none" aria-hidden="true">
+          <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-2xl bg-[#FCE7F3] border border-pink-100/90 flex items-center justify-center relative group-hover:scale-105 transition-transform duration-200">
+            <svg viewBox="0 0 36 36" className="w-6 h-6 xl:w-7 xl:h-7 text-[var(--accent-pink)]" fill="none" aria-hidden="true">
               <path
                 d="M6 31 L6 16 Q18 4 30 16 L30 31"
                 stroke="currentColor"
@@ -64,16 +64,16 @@ export function Navbar({
                 fill="#FFF6F9"
               />
             </svg>
-            <Zap className="w-3.5 h-3.5 text-[#BE185D] fill-[var(--accent-pink)] absolute bottom-2" />
+            <Zap className="w-3 h-3 xl:w-3.5 xl:h-3.5 text-[#BE185D] fill-[var(--accent-pink)] absolute bottom-2" />
           </div>
-          <span className="font-display font-bold text-xl text-[#26131D] hidden sm:inline">
+          <span className="font-display font-bold text-lg xl:text-xl text-[#26131D] hidden sm:inline">
             EVPlugin<span className="text-[var(--accent-pink)]">Jaipur</span>
           </span>
         </button>
 
         {/* Center: 4 Step Navigation Tabs with Progress Connectors & Checkmarks */}
         <nav
-          className="pink-scrollbar flex items-center gap-1 py-1 overflow-x-auto min-w-0"
+          className="pink-scrollbar flex items-center gap-1 py-1 overflow-x-auto lg:overflow-visible min-w-0"
           aria-label="Primary steps"
         >
           {navItems.map((item, idx) => {
@@ -84,7 +84,7 @@ export function Navbar({
                 <button
                   type="button"
                   onClick={() => onSelectScreen(item.id)}
-                  className={`h-9 px-3 rounded-full text-xs sm:text-[13px] font-bold whitespace-nowrap inline-flex items-center gap-1.5 transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                  className={`h-9 px-2.5 xl:px-3 rounded-full text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                     active
                       ? 'bg-[var(--accent-pink)] text-white shadow-sm shadow-[#EC4899]/25'
                       : completed
@@ -99,7 +99,7 @@ export function Navbar({
                 {idx < navItems.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className={`hidden xl:block w-3 h-0.5 rounded-full shrink-0 transition-colors ${
+                    className={`hidden xl:block w-2 h-0.5 rounded-full shrink-0 transition-colors ${
                       item.id < screen ? 'bg-emerald-300' : 'bg-pink-200/80'
                     }`}
                   />
@@ -110,13 +110,13 @@ export function Navbar({
         </nav>
 
         {/* Right: Uniform h-10 Pills (Role ▾ | EN | हिं | Customize | Demo | Logout) */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 xl:gap-2.5 shrink-0">
           <button
             type="button"
             onClick={onOpenRoleSelect}
             aria-label={txt(T.roleModal.switchRoleAria, lang)}
             title={txt(T.roleModal.switchRoleAria, lang)}
-            className="h-10 inline-flex items-center gap-1.5 px-3.5 rounded-full bg-[#FFF6F9] hover:bg-[#FCE7F3] border border-pink-100/90 text-xs font-bold text-[#26131D] hover:text-[#BE185D] whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+            className="h-10 inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 rounded-full bg-[#FFF6F9] hover:bg-[#FCE7F3] border border-pink-100/90 text-xs font-bold text-[#26131D] hover:text-[#BE185D] whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
           >
             <span aria-hidden="true">{ROLE_EMOJI[activeRole]}</span>
             <span className="hidden md:inline">{roleLabel}</span>
@@ -129,7 +129,7 @@ export function Navbar({
               onClick={() => onSetLang('en')}
               aria-label="English"
               title="English"
-              className={`h-8 px-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+              className={`h-8 px-2 xl:px-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                 lang === 'en' ? 'bg-[var(--accent-pink)] text-white shadow-xs' : 'text-[#6B525E]'
               }`}
             >
@@ -140,7 +140,7 @@ export function Navbar({
               onClick={() => onSetLang('hi')}
               aria-label="हिंदी"
               title="हिंदी"
-              className={`h-8 px-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+              className={`h-8 px-2 xl:px-2.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                 lang === 'hi' ? 'bg-[var(--accent-pink)] text-white shadow-xs' : 'text-[#6B525E]'
               }`}
             >
@@ -151,7 +151,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenCustomize}
-            className="h-10 inline-flex items-center gap-1.5 px-3.5 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] border border-pink-100/90 text-xs font-bold text-[#BE185D] whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+            className="h-10 inline-flex items-center gap-1.5 px-2.5 xl:px-3.5 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] border border-pink-100/90 text-xs font-bold text-[#BE185D] whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
           >
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden md:inline">{txt(T.nav.customizeBtn, lang)}</span>
