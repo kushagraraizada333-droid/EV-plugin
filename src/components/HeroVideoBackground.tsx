@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Upload } from 'lucide-react';
-import type { Language } from '../types';
+import type { FidelityMode, Language } from '../types';
 import { T, txt } from '../data/translations';
 
 interface HeroVideoBackgroundProps {
@@ -9,6 +9,7 @@ interface HeroVideoBackgroundProps {
   onTogglePlay: () => void;
   onSelectVideoFile: (file: File) => void;
   lang: Language;
+  fidelity?: FidelityMode;
 }
 
 export function HeroVideoBackground({
@@ -17,19 +18,27 @@ export function HeroVideoBackground({
   onTogglePlay,
   onSelectVideoFile,
   lang,
+  fidelity = 'hifi',
 }: HeroVideoBackgroundProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [videoFailed, setVideoFailed] = useState(false);
+
+  const isLofi = fidelity === 'lofi';
+
+  useEffect(() => {
+    setVideoFailed(false);
+  }, [customVideoUrl]);
 
   useEffect(() => {
     const el = videoRef.current;
-    if (!el) return;
+    if (!el || !customVideoUrl || videoFailed || isLofi) return;
     if (videoPlaying) {
       el.play().catch(() => {});
     } else {
       el.pause();
     }
-  }, [videoPlaying, customVideoUrl]);
+  }, [videoPlaying, customVideoUrl, videoFailed, isLofi]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -40,98 +49,69 @@ export function HeroVideoBackground({
 
   return (
     <>
-      <div
-        className={`pointer-events-none absolute inset-0 z-0 ${
-          videoPlaying ? '' : 'hero-paused'
-        }`}
-        aria-hidden="true"
-      >
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          src={customVideoUrl || '/jaipur-hero.mp4'}
-          className="w-full h-full object-cover"
-          onError={(e) => {
-            (e.currentTarget as HTMLVideoElement).style.display = 'none';
-          }}
-        />
-
-        {/* Built-in Live Animated Light-Pink Golden-Hour Jaipur Skyline Fallback */}
-        <svg
-          viewBox="0 0 1600 960"
-          className="absolute inset-0 w-full h-full object-cover"
-          preserveAspectRatio="xMidYMid slice"
+      {isLofi ? (
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] sm:h-[540px] lg:h-[620px] z-0 bg-zinc-100 border-b-2 border-dashed border-zinc-500 overflow-hidden"
+          aria-hidden="true"
         >
-          <defs>
-            <linearGradient id="jaipurSkyWash" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFF5F8" />
-              <stop offset="48%" stopColor="#FCE7F3" />
-              <stop offset="100%" stopColor="#FFF9FB" />
-            </linearGradient>
-            <radialGradient id="sunsetOrb" cx="76%" cy="22%" r="36%">
-              <stop offset="0%" stopColor="#EC4899" stopOpacity="0.26" />
-              <stop offset="55%" stopColor="#F9A8D4" stopOpacity="0.16" />
-              <stop offset="100%" stopColor="#FFF5F8" stopOpacity="0" />
-            </radialGradient>
-          </defs>
+          <div className="absolute inset-4 rounded-3xl border-2 border-dashed border-zinc-400">
+            <svg
+              viewBox="0 0 1200 500"
+              className="w-full h-full opacity-35"
+              preserveAspectRatio="none"
+            >
+              <line
+                x1="0"
+                y1="0"
+                x2="1200"
+                y2="500"
+                stroke="#71717A"
+                strokeWidth="1.5"
+                strokeDasharray="8 8"
+              />
+              <line
+                x1="1200"
+                y1="0"
+                x2="0"
+                y2="500"
+                stroke="#71717A"
+                strokeWidth="1.5"
+                strokeDasharray="8 8"
+              />
+            </svg>
+          </div>
+        </div>
+      ) : (
+        <div
+          className={`pointer-events-none absolute inset-x-0 top-0 h-[500px] sm:h-[620px] lg:h-[780px] z-0 overflow-hidden ${
+            videoPlaying ? '' : 'hero-paused'
+          }`}
+          aria-hidden="true"
+        >
+          {customVideoUrl && !videoFailed ? (
+            <video
+              ref={videoRef}
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster="/hawa.jpg"
+              src={customVideoUrl}
+              onError={() => setVideoFailed(true)}
+              className="w-full h-full object-cover object-center"
+            />
+          ) : (
+            <img
+              src="/hawa.jpg"
+              alt=""
+              className="w-full h-full object-cover object-center animate-[kenburns_22s_ease-in-out_infinite_alternate]"
+            />
+          )}
 
-          <rect width="1600" height="960" fill="url(#jaipurSkyWash)" />
-          <rect width="1600" height="960" fill="url(#sunsetOrb)" />
-
-          <g className="animate-cloud-drift" opacity="0.58">
-            <ellipse cx="320" cy="145" rx="190" ry="38" fill="#FFFFFF" />
-            <ellipse cx="440" cy="135" rx="130" ry="30" fill="#FCE7F3" />
-            <ellipse cx="1180" cy="180" rx="220" ry="42" fill="#FFFFFF" />
-            <ellipse cx="1310" cy="168" rx="140" ry="28" fill="#FBCFE8" />
-          </g>
-
-          <path
-            d="M0 960 L0 610 Q210 530 430 595 Q640 500 880 565 Q1180 480 1600 545 L1600 960 Z"
-            fill="#EC4899"
-            fillOpacity="0.06"
-          />
-
-          <path
-            d="M1120 560 L1180 465 L1250 478 L1315 435 L1395 470 L1460 560 Z"
-            fill="#EC4899"
-            fillOpacity="0.12"
-          />
-
-          <g transform="translate(650, 295)" opacity="0.22">
-            <rect x="40" y="135" width="240" height="145" rx="6" fill="#EC4899" />
-            <rect x="75" y="88" width="170" height="47" rx="4" fill="#EC4899" />
-            <rect x="112" y="45" width="96" height="43" rx="4" fill="#EC4899" />
-            <path d="M138 45 Q160 12 182 45 Z" fill="#DB2777" />
-          </g>
-
-          <g transform="translate(210, 395)" opacity="0.16">
-            <path d="M0 190 L0 52 Q52 0 104 52 L104 190 Z" fill="#EC4899" />
-            <path d="M116 190 L116 52 Q168 0 220 52 L220 190 Z" fill="#EC4899" />
-          </g>
-
-          <path
-            d="M-60 720 Q420 650 860 705 T1660 680"
-            stroke="#EC4899"
-            strokeOpacity="0.3"
-            strokeWidth="3.5"
-            fill="none"
-            className="animate-trail-flow"
-          />
-          <path
-            d="M-60 790 Q520 845 990 770 T1660 805"
-            stroke="#DB2777"
-            strokeOpacity="0.22"
-            strokeWidth="2.5"
-            fill="none"
-            className="animate-trail-flow"
-          />
-        </svg>
-
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF5F8]/80 via-[#FCE7F3]/62 to-[#FFF6F9]/95" />
-      </div>
+          {/* Soft light-pink-to-dusk gradient scrim blending seamlessly into Station List & Map below */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#2A101E]/45 via-[#FCE7F3]/55 to-[#FFF6F9]" />
+        </div>
+      )}
 
       {/* Discreet Frosted Video Controls */}
       <div className="print:hidden fixed bottom-5 left-5 z-30 flex items-center gap-2">

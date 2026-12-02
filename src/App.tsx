@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { MapPin, Search, X } from 'lucide-react';
 import type {
   ActiveCharge,
   BillReceipt,
@@ -308,7 +308,6 @@ export function App() {
   };
 
   const handleStartCharging = (params: {
-    slotCodeInput: string;
     upiApp: UpiApp;
     passOptedIn: boolean;
   }) => {
@@ -323,7 +322,7 @@ export function App() {
         stationId: hub.id,
         slotId: slot.id,
         slotNumber: slot.slotNumber,
-        slotCode: params.slotCodeInput || slot.code,
+        slotCode: slot.code,
         vehicleId: prev.prefs.vehicleId,
         carName: activeVehicle.name,
         plateNumber: prev.session?.plateNumber ?? 'RJ-14 EV 4021',
@@ -536,18 +535,52 @@ export function App() {
               onTogglePlay={() => setVideoPlaying((p) => !p)}
               onSelectVideoFile={handleUploadVideoFile}
               lang={lang}
+              fidelity={fidelity}
             />
 
             <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-20 space-y-8">
               {/* Hero Header + Instant Search Bar + 3 Filter Pills */}
               <section className="space-y-6">
-                <div className="max-w-3xl">
-                  <h1 className="font-display text-4xl sm:text-5xl font-bold text-[#26131D] tracking-tight leading-[1.1]">
-                    {txt(T.s1.heroTitle, lang)}
-                  </h1>
-                  <p className="text-lg sm:text-[19px] text-[#6B525E] font-medium mt-3">
-                    {txt(T.s1.heroSub, lang)}
-                  </p>
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                  <div
+                    className={`max-w-3xl transition ${
+                      fidelity === 'lofi'
+                        ? ''
+                        : 'rounded-3xl bg-[#2A101E]/32 backdrop-blur-[3px] border border-white/15 px-5 py-4 sm:px-7 sm:py-5 shadow-lg shadow-[#2A101E]/15'
+                    }`}
+                  >
+                    <h1
+                      className={`font-display text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1] ${
+                        fidelity === 'lofi'
+                          ? 'text-zinc-900'
+                          : 'text-white drop-shadow-[0_2px_10px_rgba(38,19,29,0.7)]'
+                      }`}
+                    >
+                      {txt(T.s1.heroTitle, lang)}
+                    </h1>
+                    <p
+                      className={`text-lg sm:text-[19px] font-medium mt-3 ${
+                        fidelity === 'lofi'
+                          ? 'text-zinc-700'
+                          : 'text-[#FFF1F6] drop-shadow-[0_1px_8px_rgba(38,19,29,0.75)]'
+                      }`}
+                    >
+                      {txt(T.s1.heroSub, lang)}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
+                    {fidelity === 'lofi' ? (
+                      <div className="px-4 py-2.5 rounded-2xl border-2 border-dashed border-zinc-800 bg-white text-xs font-extrabold tracking-wider text-zinc-900">
+                        {txt(T.s1.heroWireframeLabel, lang)}
+                      </div>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/88 backdrop-blur-md border border-[#F9D0E2] text-xs font-bold text-[#BE185D] shadow-sm">
+                        <MapPin className="w-3.5 h-3.5 text-[var(--accent-pink)]" />
+                        <span>{txt(T.s1.heroLocationTag, lang)}</span>
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -684,6 +717,7 @@ export function App() {
             lang={lang}
             fidelity={fidelity}
             onBackDetails={() => navigateScreen(2)}
+            onCopyUpiId={() => addToast(txt(T.toasts.upiCopied, lang), 'emerald')}
             onStartCharging={handleStartCharging}
           />
         )}

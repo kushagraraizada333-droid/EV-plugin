@@ -79,6 +79,11 @@ export const T = {
       en: 'Pick a station below to check live slots, book in seconds, and pay directly with UPI.',
       hi: 'नीचे स्टेशन चुनें, लाइव स्लॉट देखें, सेकंडों में बुक करें और सीधे UPI से भुगतान करें।',
     },
+    heroLocationTag: { en: 'Hawa Mahal • Jaipur', hi: 'हवा महल • जयपुर' },
+    heroWireframeLabel: {
+      en: '[ HERO IMAGE: HAWA MAHAL, JAIPUR ]',
+      hi: '[ हीरो इमेज: हवा महल, जयपुर ]',
+    },
     searchPlaceholder: {
       en: 'Search Malviya Nagar, C-Scheme, Vaishali Nagar, NH-48...',
       hi: 'मालवीय नगर, सी-स्कीम, वैशाली नगर, NH-48 खोजें...',
@@ -91,7 +96,7 @@ export const T = {
     },
     play: { en: 'Play', hi: 'चलाएं' },
     pause: { en: 'Pause', hi: 'रोकें' },
-    uploadVideo: { en: 'Upload Jaipur Video (.mp4)', hi: 'जयपुर वीडियो अपलोड करें (.mp4)' },
+    uploadVideo: { en: 'Upload Video (.mp4)', hi: 'वीडियो अपलोड करें (.mp4)' },
     mapTitle: { en: 'Jaipur Station Map', hi: 'जयपुर स्टेशन मैप' },
     hubsCount: { en: 'Hubs', hi: 'हब' },
     liveGrid32: { en: 'Jaipur Live Grid • 32°C', hi: 'जयपुर लाइव नेटवर्क • 32°C' },
@@ -209,21 +214,28 @@ export const T = {
     },
   },
 
-  // Screen 3: Pay & Start (Direct Start & Optional Code)
+  // Screen 3: Pay & Start (Scan & Pay via UPI QR — Zero Manual Code Typing)
   s3: {
     backDetails: { en: 'Back to Station Details', hi: 'स्टेशन विवरण पर वापस' },
     readyTitle: { en: 'Fast Charger Ready', hi: 'फास्ट चार्जर तैयार है' },
     fitsYour: { en: 'Fits your', hi: 'आपकी कार के लिए सही:' },
-    slotCodePrompt: {
-      en: 'At the charger? Enter 4-digit slot code (optional)',
-      hi: 'चार्जर के पास हैं? 4-अंकों का स्लॉट कोड डालें (वैकल्पिक)',
-    },
     noWallet: { en: '₹0 Wallet Needed', hi: '₹0 वॉलेट झंझट' },
     toTarget: { en: 'to', hi: 'लक्ष्य' },
     upiHelp: {
       en: 'Pay only for the exact power you use.',
       hi: 'जितनी बिजली इस्तेमाल करें, सिर्फ उतने का भुगतान करें।',
     },
+    qrHeading: { en: 'Scan & Pay via UPI', hi: 'UPI से स्कैन करके पेमेंट करें' },
+    upiIdLabel: { en: 'UPI ID', hi: 'UPI आईडी' },
+    copyUpiBtn: { en: 'Copy UPI ID', hi: 'UPI आईडी कॉपी करें' },
+    copiedLabel: { en: 'Copied!', hi: 'कॉपी हो गया!' },
+    qrReassurance: {
+      en: 'Scan with any UPI app or tap Start Charging below — you only pay for the exact units charged.',
+      hi: 'किसी भी UPI ऐप से स्कैन करें या नीचे चार्जिंग शुरू करें पर टैप करें — आप केवल चार्ज हुई सटीक यूनिट्स का ही भुगतान करेंगे।',
+    },
+    estPrefix: { en: 'Est.', hi: 'अनुमानित' },
+    qrLofiLabel: { en: '[ UPI QR CODE ]', hi: '[ UPI QR कोड ]' },
+    qrLofiSub: { en: 'Scan & Pay Wireframe', hi: 'स्कैन व भुगतान वायरफ्रेम' },
     fleetBox: {
       en: 'Company Fleet Account #JP-402 — ₹0 from your pocket',
       hi: 'कंपनी फ़्लीट खाता #JP-402 — आपकी जेब से ₹0',
@@ -321,6 +333,10 @@ export const T = {
     photoUploaded: { en: 'Station photo updated!', hi: 'स्टेशन फोटो अपडेट हो गई!' },
     chargingDone: { en: 'Payment complete • Receipt ready!', hi: 'भुगतान पूरा • रसीद तैयार!' },
     whatsappCopied: { en: 'Receipt summary copied for WhatsApp!', hi: 'WhatsApp के लिए रसीद कॉपी हो गई!' },
+    upiCopied: {
+      en: 'UPI ID copied: evpluginjaipur@upi',
+      hi: 'UPI आईडी कॉपी हो गई: evpluginjaipur@upi',
+    },
     demoReset: { en: 'Demo reset to fresh Jaipur state.', hi: 'डेमो नई स्थिति में रीसेट हो गया।' },
   },
 } as const;
