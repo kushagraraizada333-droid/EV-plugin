@@ -61,7 +61,7 @@ export function HeroBanner({
       {/* Full-viewport Home Screen Background (Hi-Fi mode) */}
       {!isLofi && (
         <div
-          className="print:hidden fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#1A0D14]"
+          className="print:hidden fixed inset-0 w-screen h-screen min-h-screen z-0 pointer-events-none overflow-hidden bg-[#1A0D14]"
           aria-hidden="true"
         >
           {showCustomVideo && customMediaUrl ? (
@@ -74,7 +74,7 @@ export function HeroBanner({
               poster="/hawa.jpg"
               src={customMediaUrl}
               onError={() => setMediaFailed(true)}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-[center_45%]"
             />
           ) : (
             <img
@@ -85,22 +85,22 @@ export function HeroBanner({
               }
               alt=""
               onError={() => setMediaFailed(true)}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-[center_45%]"
             />
           )}
 
           {/* Subtle Light-Pink readability veil so sky & Hawa Mahal stay sharp across the home screen */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#26131D]/15 via-[#FFF6F9]/25 to-[#FFF6F9]/65" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#26131D]/10 via-[#FFF6F9]/15 to-[#FFF6F9]/55" />
         </div>
       )}
 
-      <section className="relative z-10 grid grid-cols-1 lg:grid-cols-[56fr_44fr] gap-6 items-stretch">
-        {/* Left Column (56%): Frosted Light-Pink Surface with Headline, Subtitle, Search & Filters */}
+      <section className="relative z-10 grid grid-cols-1 lg:grid-cols-[44fr_56fr] gap-6 items-stretch">
+        {/* Left Column (44%): Frosted Light-Pink Surface with Headline, Subtitle, Search & Filters */}
         <div
-          className={`rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col justify-center space-y-5 ${
+          className={`rounded-3xl p-6 sm:p-7 lg:p-8 flex flex-col justify-center space-y-5 ${
             isLofi
               ? 'bg-zinc-50 border-2 border-dashed border-zinc-900'
-              : 'bg-white/88 backdrop-blur-xl border border-[#F9D0E2] shadow-sm'
+              : 'bg-white/85 backdrop-blur-xl border border-[#F9D0E2] shadow-sm'
           }`}
         >
           <div>
@@ -157,7 +157,7 @@ export function HeroBanner({
           </div>
         </div>
 
-        {/* Right Column (44%): Open Window Revealing the Home Screen Hawa Mahal Background */}
+        {/* Right Column (56%): Open Window Revealing the Home Screen Hawa Mahal Background */}
         {isLofi ? (
           <div className="min-h-[260px] rounded-3xl bg-zinc-100 border-2 border-dashed border-zinc-900 flex flex-col items-center justify-center p-6 text-center gap-3">
             <div className="px-4 py-2.5 rounded-2xl border-2 border-dashed border-zinc-900 bg-white text-xs sm:text-sm font-extrabold tracking-wider text-zinc-900">

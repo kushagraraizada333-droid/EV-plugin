@@ -583,7 +583,9 @@ export function App() {
   return (
     <div
       data-fidelity={fidelity}
-      className="wireframe-page min-h-screen bg-[#FFF6F9] text-[#26131D] flex flex-col"
+      className={`wireframe-page min-h-screen text-[#26131D] flex flex-col ${
+        screen === 1 && fidelity !== 'lofi' ? 'bg-transparent' : 'bg-[#FFF6F9]'
+      }`}
     >
       <Navbar
         screen={screen}
