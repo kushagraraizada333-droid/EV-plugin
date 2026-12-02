@@ -409,278 +409,286 @@ export function PayAndStart({
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-16 space-y-5">
-      <button
-        type="button"
-        onClick={onBackDetails}
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#BE185D] hover:underline cursor-pointer rounded-lg focus-visible:ring-2 focus-visible:ring-pink-400"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        <span>{txt(T.s3.backDetails, lang)}</span>
-      </button>
+    <div className="max-w-[1360px] mx-auto px-6 lg:px-8 py-8">
+      <div className="max-w-2xl mx-auto space-y-6 animate-fadeIn">
+        <button
+          type="button"
+          onClick={onBackDetails}
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-[#BE185D] hover:underline cursor-pointer rounded-full transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>{txt(T.s3.backDetails, lang)}</span>
+        </button>
 
-      <div className="bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-7 sm:p-9 lux-pink-shadow space-y-7">
-        {/* 1. Selected Charger Ready */}
-        <div className="p-5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] flex items-start gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-[#10B981] flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-7 h-7" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-[#6B525E]">{txt(station.name, lang)}</p>
-            <h1 className="font-display text-xl sm:text-2xl font-bold text-[#26131D] mt-0.5 flex flex-wrap items-center gap-2">
-              <PlugZap className="w-5 h-5 text-[var(--accent-pink)] shrink-0" />
-              <span>
-                {txt(T.s2.slotWord, lang)} #{slotNumber} • {txt(T.s3.readyTitle, lang)} •{' '}
-                {txt(T.s3.fitsYour, lang)} {vehicle.name}
-              </span>
-            </h1>
-          </div>
-        </div>
-
-        {/* 2. Unshaded Warning, Transparent Rate & UPI QR Payment */}
-        <div className="space-y-4">
-          {!station.hasShed && (
-            <div
-              className={`p-3.5 rounded-2xl flex items-center gap-2.5 text-xs sm:text-sm font-bold ${
-                isLofi
-                  ? 'bg-zinc-100 border-2 border-dashed border-zinc-900 text-zinc-900'
-                  : 'bg-amber-50 border border-amber-300 text-amber-800'
-              }`}
-            >
-              <span className="inline-flex items-center gap-1 shrink-0">
-                <AlertTriangle
-                  className={`w-4 h-4 ${
-                    isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
-                  }`}
-                />
-                <Sun
-                  className={`w-4 h-4 ${
-                    isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
-                  }`}
-                />
-              </span>
-              <span>
-                {isLofi
-                  ? `${txt(T.noShed.lofiLabel, lang)} — ${txt(T.noShed.statement, lang)}`
-                  : `⚠️ ${txt(T.noShed.statement, lang)}`}
-              </span>
+        <div className="bg-white/95 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-7 sm:p-9 lux-pink-shadow space-y-7">
+          {/* 1. Selected Charger Ready */}
+          <div className="p-5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 flex items-start gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-[#10B981] flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-7 h-7" />
             </div>
-          )}
-
-          <div className="p-4 rounded-2xl bg-[#FCE7F3]/75 border border-[#F9D0E2] flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base font-bold text-[#26131D]">
-            <span>
-              ₹{station.ratePerUnit} / {txt(T.s1.unitText, lang)}
-            </span>
-            <span className="text-[#BE185D]">
-              {txt(T.s3.estPrefix, lang)} ₹{formatRupees(estimate.totalInr)} ({txt(T.s3.toTarget, lang)}{' '}
-              {targetPercent}%)
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#047857]">
-              <Wallet className="w-4 h-4" />
-              {txt(T.s3.noWallet, lang)}
-            </span>
+            <div>
+              <p className="text-xs font-bold text-[#6B525E]">{txt(station.name, lang)}</p>
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#26131D] mt-0.5 flex flex-wrap items-center gap-2 tabular-nums">
+                <PlugZap className="w-5 h-5 text-[var(--accent-pink)] shrink-0" />
+                <span>
+                  {txt(T.s2.slotWord, lang)} #{slotNumber} • {txt(T.s3.readyTitle, lang)} •{' '}
+                  {txt(T.s3.fitsYour, lang)} {vehicle.name}
+                </span>
+              </h1>
+            </div>
           </div>
 
-          {driverType === 'fleet' ? (
-            <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3.5 text-[#065F46]">
-              <Briefcase className="w-6 h-6 shrink-0 text-[#10B981]" />
-              <p className="font-bold text-base">{txt(T.s3.fleetBox, lang)}</p>
-            </div>
-          ) : (
-            <div
-              className={`rounded-2xl p-5 flex flex-col sm:flex-row items-center sm:items-start gap-5 ${
-                isLofi
-                  ? 'bg-zinc-50 border-2 border-dashed border-zinc-900 text-zinc-900'
-                  : 'bg-[#FFF6F9] border border-[#F9D0E2]'
-              }`}
-            >
-              {/* Left: Crisp Inline SVG QR Matrix OR Lo-Fi Wireframe Placeholder */}
-              {isLofi ? (
-                <div
-                  className="w-40 h-40 rounded-2xl bg-white border-2 border-dashed border-zinc-900 p-3 flex flex-col items-center justify-center gap-2 shrink-0 text-center"
-                  aria-label={txt(T.s3.qrLofiLabel, lang)}
-                >
-                  <svg viewBox="0 0 64 64" className="w-20 h-20 text-zinc-900" fill="none" aria-hidden="true">
-                    <rect x="4" y="4" width="20" height="20" stroke="currentColor" strokeWidth="3" strokeDasharray="4 2" />
-                    <rect x="10" y="10" width="8" height="8" fill="currentColor" />
-                    <rect x="40" y="4" width="20" height="20" stroke="currentColor" strokeWidth="3" strokeDasharray="4 2" />
-                    <rect x="46" y="10" width="8" height="8" fill="currentColor" />
-                    <rect x="4" y="40" width="20" height="20" stroke="currentColor" strokeWidth="3" strokeDasharray="4 2" />
-                    <rect x="10" y="46" width="8" height="8" fill="currentColor" />
-                    <rect x="30" y="30" width="10" height="10" stroke="currentColor" strokeWidth="2.5" strokeDasharray="3 2" />
-                    <rect x="46" y="46" width="12" height="12" stroke="currentColor" strokeWidth="2.5" strokeDasharray="3 2" />
-                  </svg>
-                  <span className="text-[11px] font-extrabold tracking-wider text-zinc-900 leading-tight">
-                    {txt(T.s3.qrLofiLabel, lang)}
-                  </span>
-                </div>
-              ) : (
-                <div className="relative p-3 rounded-2xl bg-white border border-[#F9D0E2] shadow-sm shrink-0">
-                  <svg
-                    viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`}
-                    shapeRendering="crispEdges"
-                    className="w-36 h-36 sm:w-40 sm:h-40 block"
-                    role="img"
-                    aria-label={`${txt(T.s3.qrHeading, lang)} — ${UPI_ID}`}
-                  >
-                    <rect width={QR_SIZE} height={QR_SIZE} fill="#FFFFFF" />
-                    {qrMatrix.map((row, r) =>
-                      row.map((dark, c) =>
-                        dark ? (
-                          <rect
-                            key={`${r}-${c}`}
-                            x={c}
-                            y={r}
-                            width={1}
-                            height={1}
-                            fill="#26131D"
-                          />
-                        ) : null
-                      )
-                    )}
-                  </svg>
-
-                  {/* Tiny Pink UPI / Bolt Badge in Center */}
-                  <div
-                    className="pointer-events-none absolute inset-0 flex items-center justify-center"
-                    aria-hidden="true"
-                  >
-                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-white border border-[#F9D0E2] shadow-xs text-[10px] font-extrabold tracking-tight text-[#BE185D]">
-                      <Zap className="w-2.5 h-2.5 text-[var(--accent-pink)] fill-[var(--accent-pink)]" />
-                      UPI
-                    </span>
-                  </div>
-                </div>
-              )}
-
-              {/* Right: Heading, Supported App Pills, Dynamic Amount, UPI ID Copy & Reassurance */}
-              <div className="flex-1 min-w-0 space-y-3 text-center sm:text-left">
-                <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <QrCode
-                    className={`w-5 h-5 shrink-0 ${
-                      isLofi ? 'text-zinc-900' : 'text-[var(--accent-pink)]'
+          {/* 2. Unshaded Warning, Transparent Rate & UPI QR Payment */}
+          <div className="space-y-4">
+            {!station.hasShed && (
+              <div
+                className={`p-3.5 rounded-2xl flex items-center gap-2.5 text-xs sm:text-sm font-bold ${
+                  isLofi
+                    ? 'bg-zinc-100 border-2 border-dashed border-zinc-900 text-zinc-900'
+                    : 'bg-amber-50 border border-amber-300 text-amber-800'
+                }`}
+              >
+                <span className="inline-flex items-center gap-1 shrink-0">
+                  <AlertTriangle
+                    className={`w-4 h-4 ${
+                      isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
                     }`}
                   />
-                  <h2 className="font-display text-lg sm:text-xl font-bold text-[#26131D]">
-                    {txt(T.s3.qrHeading, lang)}
-                  </h2>
-                </div>
-
-                {/* Supported App Pills */}
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
-                  {SUPPORTED_UPI_APPS.map((app) => (
-                    <span
-                      key={app}
-                      className={`px-2.5 py-1 rounded-full text-xs font-bold ${
-                        isLofi
-                          ? 'bg-white border border-dashed border-zinc-800 text-zinc-900'
-                          : 'bg-white border border-[#F9D0E2] text-[#6B525E]'
-                      }`}
-                    >
-                      {app}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Dynamic Amount & Zero Wallet Pill */}
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <span
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold tabular-nums ${
-                      isLofi
-                        ? 'bg-zinc-200 border border-dashed border-zinc-900 text-zinc-900'
-                        : 'bg-[#FCE7F3] border border-[#F9D0E2] text-[#BE185D]'
+                  <Sun
+                    className={`w-4 h-4 ${
+                      isLofi ? 'text-zinc-900' : 'text-amber-600 animate-pulse'
                     }`}
-                  >
-                    <span>
-                      {txt(T.s3.estPrefix, lang)} ₹{formatRupees(estimate.totalInr)}
-                    </span>
-                    <span aria-hidden="true">•</span>
-                    <span className={isLofi ? 'text-zinc-900' : 'text-[#047857]'}>
-                      {txt(T.s3.noWallet, lang)}
-                    </span>
-                  </span>
-                </div>
+                  />
+                </span>
+                <span>
+                  {isLofi
+                    ? `${txt(T.noShed.lofiLabel, lang)} — ${txt(T.noShed.statement, lang)}`
+                    : `⚠️ ${txt(T.noShed.statement, lang)}`}
+                </span>
+              </div>
+            )}
 
-                {/* UPI ID with 1-Click Copy Icon */}
-                <div className="flex items-center justify-center sm:justify-start">
-                  <button
-                    type="button"
-                    onClick={handleCopyUpi}
-                    aria-label={txt(T.s3.copyUpiBtn, lang)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
-                      isLofi
-                        ? 'bg-white border-2 border-dashed border-zinc-900 text-zinc-900 hover:bg-zinc-100'
-                        : 'bg-white hover:bg-[#FCE7F3]/50 border border-[#F9D0E2] text-[#26131D]'
-                    }`}
+            <div className="p-4 rounded-2xl bg-[#FCE7F3]/75 border border-pink-100/90 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base font-bold text-[#26131D] tabular-nums">
+              <span>
+                ₹{station.ratePerUnit} / {txt(T.s1.unitText, lang)}
+              </span>
+              <span className="text-[#BE185D]">
+                {txt(T.s3.estPrefix, lang)} ₹{formatRupees(estimate.totalInr)} ({txt(T.s3.toTarget, lang)}{' '}
+                {targetPercent}%)
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[#047857] whitespace-nowrap">
+                <Wallet className="w-4 h-4" />
+                {txt(T.s3.noWallet, lang)}
+              </span>
+            </div>
+
+            {driverType === 'fleet' ? (
+              <div className="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3.5 text-[#065F46]">
+                <Briefcase className="w-6 h-6 shrink-0 text-[#10B981]" />
+                <p className="font-bold text-base">{txt(T.s3.fleetBox, lang)}</p>
+              </div>
+            ) : (
+              <div
+                className={`rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-6 ${
+                  isLofi
+                    ? 'bg-zinc-50 border-2 border-dashed border-zinc-900 text-zinc-900'
+                    : 'bg-[#FFF6F9] border border-pink-100/90'
+                }`}
+              >
+                {/* Left: Crisp Inline SVG QR Matrix with Subtle Pastel-Pink Scan Corner Brackets */}
+                {isLofi ? (
+                  <div
+                    className="w-44 h-44 rounded-2xl bg-white border-2 border-dashed border-zinc-900 p-3 flex flex-col items-center justify-center gap-2 shrink-0 text-center"
+                    aria-label={txt(T.s3.qrLofiLabel, lang)}
                   >
-                    <span
-                      className={`text-[11px] uppercase tracking-wide font-bold ${
-                        isLofi ? 'text-zinc-700' : 'text-[#6B525E]'
-                      }`}
-                    >
-                      {txt(T.s3.upiIdLabel, lang)}:
+                    <svg viewBox="0 0 64 64" className="w-20 h-20 text-zinc-900" fill="none" aria-hidden="true">
+                      <rect x="4" y="4" width="20" height="20" stroke="currentColor" strokeWidth="3" strokeDasharray="4 2" />
+                      <rect x="10" y="10" width="8" height="8" fill="currentColor" />
+                      <rect x="40" y="4" width="20" height="20" stroke="currentColor" strokeWidth="3" strokeDasharray="4 2" />
+                      <rect x="46" y="10" width="8" height="8" fill="currentColor" />
+                      <rect x="4" y="40" width="20" height="20" stroke="currentColor" strokeWidth="3" strokeDasharray="4 2" />
+                      <rect x="10" y="46" width="8" height="8" fill="currentColor" />
+                      <rect x="30" y="30" width="10" height="10" stroke="currentColor" strokeWidth="2.5" strokeDasharray="3 2" />
+                      <rect x="46" y="46" width="12" height="12" stroke="currentColor" strokeWidth="2.5" strokeDasharray="3 2" />
+                    </svg>
+                    <span className="text-[11px] font-extrabold tracking-wider text-zinc-900 leading-tight">
+                      {txt(T.s3.qrLofiLabel, lang)}
                     </span>
-                    <span
-                      className={`font-mono font-bold ${
-                        isLofi ? 'text-zinc-900' : 'text-[#BE185D]'
-                      }`}
+                  </div>
+                ) : (
+                  <div className="relative p-4 rounded-2xl bg-white border border-pink-100/90 shadow-[0_12px_32px_rgba(236,72,153,0.07)] shrink-0">
+                    {/* Subtle Pastel-Pink Scan Corner Brackets */}
+                    <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#EC4899]/75 rounded-tl-lg" />
+                    <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-[#EC4899]/75 rounded-tr-lg" />
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-[#EC4899]/75 rounded-bl-lg" />
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[#EC4899]/75 rounded-br-lg" />
+
+                    <svg
+                      viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`}
+                      shapeRendering="crispEdges"
+                      className="w-36 h-36 sm:w-40 sm:h-40 block"
+                      role="img"
+                      aria-label={`${txt(T.s3.qrHeading, lang)} — ${UPI_ID}`}
                     >
-                      {UPI_ID}
-                    </span>
-                    {copiedUpi ? (
+                      <rect width={QR_SIZE} height={QR_SIZE} fill="#FFFFFF" />
+                      {qrMatrix.map((row, r) =>
+                        row.map((dark, c) =>
+                          dark ? (
+                            <rect
+                              key={`${r}-${c}`}
+                              x={c}
+                              y={r}
+                              width={1}
+                              height={1}
+                              fill="#26131D"
+                            />
+                          ) : null
+                        )
+                      )}
+                    </svg>
+
+                    {/* Tiny Pink UPI / Bolt Badge in Center */}
+                    <div
+                      className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                      aria-hidden="true"
+                    >
+                      <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-white border border-pink-100/90 shadow-xs text-[10px] font-extrabold tracking-tight text-[#BE185D]">
+                        <Zap className="w-2.5 h-2.5 text-[var(--accent-pink)] fill-[var(--accent-pink)]" />
+                        UPI
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Right: Heading, Supported App Pills, Dynamic Amount, UPI ID Copy & Reassurance */}
+                <div className="flex-1 min-w-0 space-y-3 text-center sm:text-left">
+                  <div className="flex items-center justify-center sm:justify-start gap-2">
+                    <QrCode
+                      className={`w-5 h-5 shrink-0 ${
+                        isLofi ? 'text-zinc-900' : 'text-[var(--accent-pink)]'
+                      }`}
+                    />
+                    <h2 className="font-display text-lg sm:text-xl font-bold text-[#26131D]">
+                      {txt(T.s3.qrHeading, lang)}
+                    </h2>
+                  </div>
+
+                  {/* Supported App Pills */}
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+                    {SUPPORTED_UPI_APPS.map((app) => (
                       <span
-                        className={`inline-flex items-center gap-1 ${
-                          isLofi ? 'text-zinc-900' : 'text-[#047857]'
+                        key={app}
+                        className={`px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap ${
+                          isLofi
+                            ? 'bg-white border border-dashed border-zinc-800 text-zinc-900'
+                            : 'bg-white border border-pink-100/90 text-[#6B525E]'
                         }`}
                       >
-                        <Check className="w-4 h-4" />
-                        <span className="text-xs">{txt(T.s3.copiedLabel, lang)}</span>
+                        {app}
                       </span>
-                    ) : (
-                      <Copy
-                        className={`w-4 h-4 ${
-                          isLofi ? 'text-zinc-900' : 'text-[var(--accent-pink)]'
+                    ))}
+                  </div>
+
+                  {/* Dynamic Amount & Zero Wallet Pill */}
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold tabular-nums whitespace-nowrap ${
+                        isLofi
+                          ? 'bg-zinc-200 border border-dashed border-zinc-900 text-zinc-900'
+                          : 'bg-[#FCE7F3] border border-pink-100/90 text-[#BE185D]'
+                      }`}
+                    >
+                      <span>
+                        {txt(T.s3.estPrefix, lang)} ₹{formatRupees(estimate.totalInr)}
+                      </span>
+                      <span aria-hidden="true">•</span>
+                      <span className={isLofi ? 'text-zinc-900' : 'text-[#047857]'}>
+                        {txt(T.s3.noWallet, lang)}
+                      </span>
+                    </span>
+                  </div>
+
+                  {/* UPI ID with 1-Click Copy Icon */}
+                  <div className="flex items-center justify-center sm:justify-start">
+                    <button
+                      type="button"
+                      onClick={handleCopyUpi}
+                      aria-label={txt(T.s3.copyUpiBtn, lang)}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                        isLofi
+                          ? 'bg-white border-2 border-dashed border-zinc-900 text-zinc-900 hover:bg-zinc-100'
+                          : 'bg-white hover:bg-[#FCE7F3]/50 border border-pink-100/90 text-[#26131D]'
+                      }`}
+                    >
+                      <span
+                        className={`text-[11px] uppercase tracking-wide font-bold ${
+                          isLofi ? 'text-zinc-700' : 'text-[#6B525E]'
                         }`}
-                      />
-                    )}
-                  </button>
+                      >
+                        {txt(T.s3.upiIdLabel, lang)}:
+                      </span>
+                      <span
+                        className={`font-mono font-bold ${
+                          isLofi ? 'text-zinc-900' : 'text-[#BE185D]'
+                        }`}
+                      >
+                        {UPI_ID}
+                      </span>
+                      {copiedUpi ? (
+                        <span
+                          className={`inline-flex items-center gap-1 whitespace-nowrap ${
+                            isLofi ? 'text-zinc-900' : 'text-[#047857]'
+                          }`}
+                        >
+                          <Check className="w-4 h-4" />
+                          <span className="text-xs">{txt(T.s3.copiedLabel, lang)}</span>
+                        </span>
+                      ) : (
+                        <Copy
+                          className={`w-4 h-4 ${
+                            isLofi ? 'text-zinc-900' : 'text-[var(--accent-pink)]'
+                          }`}
+                        />
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Clear 1-line Reassurance */}
+                  <p className="text-xs sm:text-sm font-medium text-[#6B525E] leading-relaxed">
+                    {txt(T.s3.qrReassurance, lang)}
+                  </p>
                 </div>
-
-                {/* Clear 1-line Reassurance */}
-                <p className="text-xs sm:text-sm font-medium text-[#6B525E] leading-relaxed">
-                  {txt(T.s3.qrReassurance, lang)}
-                </p>
               </div>
-            </div>
-          )}
-        </div>
-
-        {/* 3. Optional Unchecked Monthly Pass */}
-        <label className="flex items-start gap-3 p-4 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] cursor-pointer">
-          <input
-            type="checkbox"
-            checked={passOptedIn}
-            onChange={(e) => setPassOptedIn(e.target.checked)}
-            className="w-5 h-5 mt-0.5 accent-[var(--accent-pink)] cursor-pointer shrink-0"
-          />
-          <div>
-            <span className="text-sm font-semibold text-[#26131D] block">
-              {txt(T.s3.monthlyPass, lang)}
-            </span>
-            {passOptedIn && (
-              <span className="text-xs font-bold text-[#10B981] mt-1 block">
-                {txt(T.s3.monthlyPassNote, lang)}
-              </span>
             )}
           </div>
-        </label>
 
-        {/* ONE Big Light Pink CTA (56px) */}
+          {/* 3. Optional Unchecked Monthly Pass */}
+          <label className="flex items-start gap-3 p-4 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 cursor-pointer transition-colors duration-200 hover:border-[#F9D0E2]">
+            <input
+              type="checkbox"
+              checked={passOptedIn}
+              onChange={(e) => setPassOptedIn(e.target.checked)}
+              className="w-5 h-5 mt-0.5 accent-[var(--accent-pink)] cursor-pointer shrink-0"
+            />
+            <div>
+              <span className="text-sm font-semibold text-[#26131D] block">
+                {txt(T.s3.monthlyPass, lang)}
+              </span>
+              {passOptedIn && (
+                <span className="text-xs font-bold text-[#10B981] mt-1 block">
+                  {txt(T.s3.monthlyPassNote, lang)}
+                </span>
+              )}
+            </div>
+          </label>
+        </div>
+
+        {/* ONE Big Light Pink CTA (56px) Clearly Separated Below Card */}
         <button
           type="button"
           disabled={isStarting}
           onClick={handleStartClick}
-          className="w-full h-14 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] disabled:opacity-80 text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 flex items-center justify-center gap-2 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+          className="w-full h-14 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] disabled:opacity-80 text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
         >
           {isStarting ? (
             <>

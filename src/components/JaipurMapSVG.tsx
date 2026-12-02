@@ -509,10 +509,10 @@ function JaipurMapStage({
             left: `${primaryRoute.midPctX}%`,
             top: `${primaryRoute.midPctY}%`,
           }}
-          className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 z-25 rounded-full font-bold whitespace-nowrap ${
+          className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 z-25 rounded-full font-bold tabular-nums whitespace-nowrap ${
             isLofi
               ? 'bg-white text-zinc-900 border border-dashed border-zinc-900'
-              : 'bg-white/95 backdrop-blur-sm text-[#26131D] border border-[#F9D0E2] shadow-xs'
+              : 'bg-white/95 backdrop-blur-sm text-[#26131D] border border-pink-100/90 shadow-xs'
           } ${isFullScreenView ? 'px-2.5 py-0.5 text-[11px]' : 'px-2 py-0.5 text-[10px]'}`}
         >
           {isFullScreenView
@@ -671,7 +671,7 @@ function JaipurMapStage({
               <span
                 className={`pointer-events-none absolute ${getPinLabelOffsetClass(
                   labelOffset
-                )} rounded-full px-2 py-0.5 text-[10.5px] lg:text-[11px] font-bold whitespace-nowrap border ${
+                )} rounded-full px-2 py-0.5 text-[10.5px] lg:text-[11px] font-bold tabular-nums whitespace-nowrap border ${
                   isLofi
                     ? isNearest
                       ? 'bg-zinc-900 text-white border-dashed border-zinc-900'
@@ -680,7 +680,7 @@ function JaipurMapStage({
                     ? 'bg-white text-[#047857] border-[#10B981] shadow-xs'
                     : isZeroFree
                     ? 'bg-white/95 text-[#EF4444] border-red-200 shadow-xs'
-                    : 'bg-white/95 text-[#26131D] border-[#F9D0E2] shadow-xs'
+                    : 'bg-white/95 text-[#26131D] border-pink-100/90 shadow-xs'
                 }`}
               >
                 {isZeroFree
@@ -707,7 +707,7 @@ function JaipurMapStage({
           }}
           className={`pointer-events-none absolute -translate-x-1/2 ${
             hoveredCoords.y < 32 ? '' : '-translate-y-full'
-          } z-40 rounded-xl px-2.5 py-1.5 text-[10.5px] font-bold whitespace-nowrap ${
+          } z-40 rounded-2xl px-2.5 py-1.5 text-[10.5px] font-bold tabular-nums whitespace-nowrap ${
             isLofi
               ? 'bg-zinc-900 text-white border border-dashed border-white'
               : 'bg-[#26131D]/95 text-white shadow-md'
@@ -792,7 +792,7 @@ export function JaipurMapSVG({
         className={`bg-white/92 backdrop-blur-xl rounded-3xl border p-4 sm:p-5 flex flex-col gap-3.5 ${
           isLofi
             ? 'border-dashed border-zinc-800 shadow-none'
-            : 'border-[#F9D0E2] lux-pink-shadow'
+            : 'border-pink-100/90 lux-pink-shadow'
         }`}
       >
         {/* Minimal Header */}
@@ -805,13 +805,13 @@ export function JaipurMapSVG({
               <h2 className="font-display text-lg font-bold text-[#26131D] leading-tight truncate">
                 {txt(T.s1.mapTitle, lang)}
               </h2>
-              <p className="text-[11px] font-semibold text-[#6B525E]">
+              <p className="text-[11px] font-semibold text-[#6B525E] tabular-nums">
                 {condition === 'hot' ? txt(T.s1.summerMode46, lang) : txt(T.s1.liveGrid32, lang)}
               </p>
             </div>
           </div>
 
-          <span className="px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#BE185D] text-xs font-bold shrink-0">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#BE185D] text-xs font-bold tabular-nums whitespace-nowrap shrink-0">
             {stations.length} {txt(T.s1.hubsCount, lang)}
           </span>
         </div>
@@ -821,7 +821,7 @@ export function JaipurMapSVG({
           className={`rounded-2xl border overflow-hidden flex flex-col ${
             isLofi
               ? 'border-dashed border-zinc-800 bg-zinc-50'
-              : 'border-[#F9D0E2] bg-gradient-to-br from-[#FFF9FB] via-[#FFF4F8] to-[#FFFFFF]'
+              : 'border-pink-100/90 bg-gradient-to-br from-[#FFF9FB] via-[#FFF4F8] to-[#FFFFFF]'
           }`}
         >
           <div className="relative w-full aspect-[900/620]">
@@ -840,10 +840,10 @@ export function JaipurMapSVG({
               <button
                 type="button"
                 onClick={() => setIsFullScreen(true)}
-                className={`pointer-events-auto shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 whitespace-nowrap ${
+                className={`pointer-events-auto shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 whitespace-nowrap ${
                   isLofi
                     ? 'bg-white text-zinc-900 border border-dashed border-zinc-900 hover:bg-zinc-900 hover:text-white'
-                    : 'bg-white/95 hover:bg-[var(--accent-pink)] text-[#BE185D] hover:text-white border border-[#F9D0E2] shadow-xs'
+                    : 'bg-white/95 hover:bg-[var(--accent-pink)] text-[#BE185D] hover:text-white border border-pink-100/90 shadow-xs'
                 }`}
               >
                 <span>⛶ {txt(MAP_COPY.fullScreen, lang)}</span>
@@ -883,14 +883,14 @@ export function JaipurMapSVG({
                     <span className="font-extrabold text-[#047857]">
                       {txt(T.map.nearest, lang)}: {nearestShortName}
                     </span>
-                    <span className="text-[#6B525E] font-semibold">
+                    <span className="text-[#6B525E] font-semibold tabular-nums">
                       • {getFreeSlotsCount(nearestFreeStation)}/{nearestFreeStation.slots.length}{' '}
                       {txt(T.map.slotsWord, lang)} • {nearestMetrics.etaMins}{' '}
                       {txt(T.s1.minsText, lang)}
                     </span>
                     {!nearestFreeStation.hasShed && (
                       <span
-                        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                        className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap ${
                           isLofi
                             ? 'bg-zinc-100 text-zinc-900 border border-dashed border-zinc-900'
                             : 'bg-amber-50 border border-amber-300 text-amber-800'
@@ -912,7 +912,7 @@ export function JaipurMapSVG({
                 <button
                   type="button"
                   onClick={() => handleBookNearestAndClose(nearestFreeStation.id)}
-                  className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400 whitespace-nowrap ${
+                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400 whitespace-nowrap ${
                     isLofi
                       ? 'bg-zinc-900 text-white border border-dashed border-zinc-900 hover:bg-zinc-700'
                       : 'bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white'
@@ -934,7 +934,7 @@ export function JaipurMapSVG({
         createPortal(
           <div
             data-fidelity={fidelity}
-            className="print:hidden fixed inset-0 z-50 bg-[#FFF6F9]"
+            className="print:hidden fixed inset-0 z-50 bg-[#FFF6F9] animate-fadeIn"
             role="dialog"
             aria-modal="true"
             aria-label={txt(T.map.fullScreenMap, lang)}
@@ -947,10 +947,10 @@ export function JaipurMapSVG({
               {/* Single Sleek Top Floating HUD Bar */}
               <div className="px-3 sm:px-6 pt-3 pb-1.5 z-40 shrink-0">
                 <div
-                  className={`mx-auto max-w-[1380px] rounded-2xl lg:rounded-full px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 ${
+                  className={`mx-auto max-w-[1360px] rounded-2xl lg:rounded-full px-3.5 py-2 flex flex-wrap items-center justify-between gap-2.5 ${
                     isLofi
                       ? 'bg-white border border-dashed border-zinc-900 shadow-none'
-                      : 'bg-white/92 backdrop-blur-xl border border-[#F9D0E2] shadow-sm'
+                      : 'bg-white/92 backdrop-blur-xl border border-pink-100/90 lux-pink-shadow'
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 min-w-0">
@@ -974,7 +974,7 @@ export function JaipurMapSVG({
                           <Zap className="w-3.5 h-3.5 fill-current shrink-0" />
                           {txt(T.map.nearest, lang)}: {txt(nearestFreeStation.name, lang)}
                         </span>
-                        <span className="text-[#6B525E] font-semibold">
+                        <span className="text-[#6B525E] font-semibold tabular-nums">
                           ({getFreeSlotsCount(nearestFreeStation)}/
                           {nearestFreeStation.slots.length} {txt(T.map.slotsWord, lang)} •{' '}
                           {nearestMetrics.etaMins} {txt(T.s1.minsText, lang)})
@@ -990,7 +990,7 @@ export function JaipurMapSVG({
                   <button
                     type="button"
                     onClick={() => setIsFullScreen(false)}
-                    className={`shrink-0 ml-auto inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 whitespace-nowrap ${
+                    className={`shrink-0 ml-auto inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 whitespace-nowrap ${
                       isLofi
                         ? 'bg-zinc-900 text-white border border-dashed border-zinc-900 hover:bg-zinc-700'
                         : 'bg-[#26131D] hover:bg-[var(--accent-pink)] text-white'
@@ -1010,7 +1010,7 @@ export function JaipurMapSVG({
                   className={`relative aspect-[900/620] max-w-full max-h-full rounded-3xl overflow-hidden ${
                     isLofi
                       ? 'border border-dashed border-zinc-900 bg-zinc-50'
-                      : 'border border-[#F9D0E2] bg-gradient-to-br from-[#FFF9FB] via-[#FFF4F8] to-[#FFFFFF]'
+                      : 'border border-pink-100/90 bg-gradient-to-br from-[#FFF9FB] via-[#FFF4F8] to-[#FFFFFF]'
                   }`}
                   style={{ width: `min(100cqw, calc(100cqh * ${SVG_W} / ${SVG_H}))` }}
                 >
@@ -1034,12 +1034,12 @@ export function JaipurMapSVG({
                       className={`absolute bottom-2.5 left-2.5 sm:bottom-3.5 sm:left-3.5 z-35 w-[205px] lg:w-[265px] rounded-2xl p-2.5 lg:p-3.5 ${
                         isLofi
                           ? 'bg-white border-2 border-dashed border-zinc-900 shadow-none'
-                          : 'bg-white/94 backdrop-blur-xl border border-[#F9D0E2] shadow-md'
+                          : 'bg-white/94 backdrop-blur-xl border border-pink-100/90 lux-pink-shadow'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
                         <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] lg:text-[9.5px] font-extrabold uppercase tracking-wider ${
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] lg:text-[9.5px] font-extrabold uppercase tracking-wider whitespace-nowrap ${
                             isLofi
                               ? 'bg-zinc-900 text-white'
                               : 'bg-gradient-to-r from-[#10B981] to-[#EC4899] text-white'
@@ -1049,7 +1049,7 @@ export function JaipurMapSVG({
                           {txt(T.map.nearestStationUpper, lang)}
                         </span>
 
-                        <span className="text-[10px] lg:text-[11px] font-extrabold text-[#6B525E] whitespace-nowrap">
+                        <span className="text-[10px] lg:text-[11px] font-extrabold text-[#6B525E] tabular-nums whitespace-nowrap">
                           {nearestMetrics.etaMins} {txt(T.map.minsToReach, lang)}
                         </span>
                       </div>
@@ -1060,7 +1060,7 @@ export function JaipurMapSVG({
 
                       <div className="mt-1 flex flex-wrap items-center gap-1">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] lg:text-[11px] font-extrabold border ${
+                          className={`px-2 py-0.5 rounded-full text-[10px] lg:text-[11px] font-extrabold tabular-nums border whitespace-nowrap ${
                             isLofi
                               ? 'bg-zinc-100 text-zinc-900 border-dashed border-zinc-800'
                               : 'bg-emerald-50 text-[#047857] border-emerald-200'
@@ -1072,7 +1072,7 @@ export function JaipurMapSVG({
 
                         {!nearestFreeStation.hasShed && (
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] lg:text-[10.5px] font-extrabold border ${
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] lg:text-[10.5px] font-extrabold border whitespace-nowrap ${
                               isLofi
                                 ? 'bg-zinc-100 text-zinc-900 border-dashed border-zinc-900'
                                 : 'bg-amber-50 text-amber-800 border-amber-300'
@@ -1094,7 +1094,7 @@ export function JaipurMapSVG({
                       <button
                         type="button"
                         onClick={() => handleBookNearestAndClose(nearestFreeStation.id)}
-                        className={`mt-2 w-full py-1.5 lg:py-2 px-3 rounded-xl text-[11px] lg:text-xs font-extrabold cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                        className={`mt-2 w-full py-1.5 lg:py-2 px-3 rounded-full text-[11px] lg:text-xs font-extrabold cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400 ${
                           isLofi
                             ? 'bg-zinc-900 text-white border border-dashed border-zinc-900 hover:bg-zinc-700'
                             : 'bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white'

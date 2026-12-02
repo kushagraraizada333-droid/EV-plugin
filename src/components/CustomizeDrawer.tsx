@@ -50,11 +50,11 @@ export function CustomizeDrawer({
       aria-label={txt(T.customize.title, lang)}
     >
       <div
-        className="w-full max-w-md bg-white h-full overflow-y-auto p-8 shadow-2xl border-l border-[#F9D0E2] flex flex-col justify-between"
+        className="animate-drawerSlide pink-scrollbar w-full max-w-md bg-white h-full overflow-y-auto p-8 shadow-2xl border-l border-pink-100/90 flex flex-col justify-between"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-[#F9D0E2]">
+          <div className="flex items-center justify-between pb-4 border-b border-pink-100/90">
             <h2 className="font-display text-2xl font-bold text-[#26131D]">
               {txt(T.customize.title, lang)}
             </h2>
@@ -62,7 +62,7 @@ export function CustomizeDrawer({
               type="button"
               onClick={onClose}
               aria-label={txt(T.s2.close, lang)}
-              className="w-9 h-9 rounded-full bg-[#FFF6F9] flex items-center justify-center text-[#26131D] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+              className="w-9 h-9 rounded-full bg-[#FFF6F9] flex items-center justify-center text-[#26131D] transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               <X className="w-5 h-5" />
             </button>
@@ -81,10 +81,10 @@ export function CustomizeDrawer({
                     key={v.id}
                     type="button"
                     onClick={() => onUpdatePrefs({ ...prefs, vehicleId: v.id })}
-                    className={`w-full px-4 py-3 rounded-2xl border-2 text-left text-sm font-bold flex items-center justify-between cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                    className={`w-full px-4 py-3 rounded-2xl border-2 text-left text-sm font-bold flex items-center justify-between cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400 ${
                       active
                         ? 'border-[var(--accent-pink)] bg-[#FCE7F3]/60 text-[#26131D]'
-                        : 'border-[#F9D0E2] bg-white text-[#6B525E] hover:bg-[#FFF6F9]'
+                        : 'border-pink-100/90 bg-white text-[#6B525E] hover:bg-[#FFF6F9]'
                     }`}
                   >
                     <span>{v.name}</span>
@@ -101,7 +101,7 @@ export function CustomizeDrawer({
               <label htmlFor="customize-target-slider" className="text-sm font-bold text-[#26131D]">
                 {txt(T.customize.targetLabel, lang)}
               </label>
-              <span className="px-3 py-1 rounded-full bg-[var(--accent-pink)] text-white text-sm font-bold">
+              <span className="px-3 py-1 rounded-full bg-[var(--accent-pink)] text-white text-sm font-bold tabular-nums">
                 {prefs.targetPercent}%
               </span>
             </div>
@@ -117,7 +117,7 @@ export function CustomizeDrawer({
               }
               className="w-full accent-[var(--accent-pink)] h-2 cursor-pointer"
             />
-            <div className="flex justify-between text-xs font-semibold text-[#6B525E] mt-1">
+            <div className="flex justify-between text-xs font-semibold text-[#6B525E] mt-1 tabular-nums">
               <span>60%</span>
               <span>80%</span>
               <span>100%</span>
@@ -135,10 +135,10 @@ export function CustomizeDrawer({
                   key={sz}
                   type="button"
                   onClick={() => onUpdatePrefs({ ...prefs, textSize: sz })}
-                  className={`py-2.5 px-2 rounded-2xl border-2 text-xs font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                  className={`py-2.5 px-2 rounded-2xl border-2 text-xs font-bold transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                     prefs.textSize === sz
                       ? 'border-[var(--accent-pink)] bg-[#FCE7F3] text-[#BE185D]'
-                      : 'border-[#F9D0E2] text-[#6B525E]'
+                      : 'border-pink-100/90 text-[#6B525E]'
                   }`}
                 >
                   {txt(T.customize.textSizes[sz], lang)}
@@ -158,10 +158,10 @@ export function CustomizeDrawer({
                   key={sh.id}
                   type="button"
                   onClick={() => onUpdatePrefs({ ...prefs, pinkShade: sh.id })}
-                  className={`w-full px-4 py-3 rounded-2xl border-2 flex items-center justify-between text-sm font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                  className={`w-full px-4 py-3 rounded-2xl border-2 flex items-center justify-between text-sm font-bold transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                     prefs.pinkShade === sh.id
                       ? 'border-[#26131D] bg-[#FFF6F9] text-[#26131D]'
-                      : 'border-[#F9D0E2] text-[#6B525E]'
+                      : 'border-pink-100/90 text-[#6B525E]'
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -181,7 +181,7 @@ export function CustomizeDrawer({
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 w-full h-14 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-base font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+          className="mt-6 w-full h-14 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-base font-bold transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
         >
           {txt(T.customize.done, lang)}
         </button>

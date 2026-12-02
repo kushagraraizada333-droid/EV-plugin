@@ -159,14 +159,14 @@ export function StationDetail({
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-7 pb-16 space-y-7">
+    <div className="max-w-[1360px] mx-auto px-6 lg:px-8 py-8 space-y-7 animate-fadeIn">
       {/* Top Link & Hub Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <button
             type="button"
             onClick={onBackAll}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#BE185D] hover:text-[var(--accent-pink)] mb-2 cursor-pointer rounded-lg focus-visible:ring-2 focus-visible:ring-pink-400"
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#BE185D] hover:text-[var(--accent-pink)] mb-2 cursor-pointer rounded-full transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{txt(T.s2.backAll, lang)}</span>
@@ -175,8 +175,8 @@ export function StationDetail({
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#26131D]">
             {txt(station.name, lang)}
           </h1>
-          <p className="text-base font-medium text-[#6B525E] mt-1 inline-flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[var(--accent-pink)]" />
+          <p className="text-base font-medium text-[#6B525E] mt-1 inline-flex items-center gap-2 tabular-nums">
+            <MapPin className="w-4 h-4 text-[var(--accent-pink)] shrink-0" />
             {txt(station.area, lang)} • {station.distanceKm} km ({station.etaMins}{' '}
             {txt(T.s1.minsText, lang)}) • ₹{station.ratePerUnit} / {txt(T.s1.unitText, lang)}
           </p>
@@ -185,7 +185,7 @@ export function StationDetail({
         <div className="flex flex-wrap items-center gap-2.5">
           {!station.hasShed && (
             <span
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-extrabold whitespace-nowrap ${
                 fidelity === 'lofi'
                   ? 'bg-zinc-100 border-2 border-dashed border-zinc-900 text-zinc-900'
                   : condition === 'hot'
@@ -211,7 +211,7 @@ export function StationDetail({
             </span>
           )}
 
-          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FCE7F3] border border-[#F9D0E2] text-[#BE185D] text-sm font-extrabold">
+          <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FCE7F3] border border-pink-100/90 text-[#BE185D] text-sm font-extrabold tabular-nums whitespace-nowrap">
             <Star className="w-4 h-4 fill-[#F59E0B] text-[#F59E0B]" />
             {station.rating} ({station.reviewCount})
           </span>
@@ -219,12 +219,12 @@ export function StationDetail({
       </div>
 
       {/* 3-Photo Station Gallery (Exclusive to Screen 2) */}
-      <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-6 lux-pink-shadow">
+      <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-6 lux-pink-shadow">
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 className="font-display text-xl font-bold text-[#26131D]">
             {txt(T.s2.galleryHeading, lang)}
           </h2>
-          <span className="text-xs font-bold text-[#6B525E]">{txt(T.s2.clickZoom, lang)}</span>
+          <span className="text-xs font-bold text-[#6B525E] whitespace-nowrap">{txt(T.s2.clickZoom, lang)}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -233,7 +233,7 @@ export function StationDetail({
               key={photo.id}
               type="button"
               onClick={() => setLightboxPhoto(photo)}
-              className="group text-left rounded-3xl border border-[#F9D0E2] overflow-hidden bg-[#FFF6F9] hover:border-[var(--accent-pink)] transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+              className="group text-left rounded-3xl border border-pink-100/90 overflow-hidden bg-[#FFF6F9] hover:border-[var(--accent-pink)] hover:shadow-[0_18px_40px_rgba(236,72,153,0.12)] hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               <StationPhoto
                 photo={photo}
@@ -241,7 +241,6 @@ export function StationDetail({
                 lang={lang}
                 showBadge
                 showLabelChip
-                className="group-hover:scale-[1.02] transition-transform duration-300"
               />
               <div className="p-4">
                 <p className="font-bold text-base text-[#26131D]">{txt(photo.label, lang)}</p>
@@ -305,7 +304,7 @@ export function StationDetail({
           {/* Dynamic Reroute Alert Box */}
           {rerouteShown && (
             <div className="p-6 rounded-3xl bg-emerald-50 border-2 border-[#10B981] flex flex-wrap items-center justify-between gap-4 shadow-sm">
-              <p className="font-bold text-base sm:text-lg text-[#065F46]">
+              <p className="font-bold text-base sm:text-lg text-[#065F46] tabular-nums">
                 {txt(T.s2.skipWaitPrefix, lang)} {txt(alternativeStation.name, lang)} is{' '}
                 {alternativeStation.etaMins} {txt(T.s1.minsText, lang)}{' '}
                 {txt(T.s2.isAwaySuffix, lang)} {altFreeCount} {txt(T.s2.freeSlotsWord, lang)}
@@ -313,7 +312,7 @@ export function StationDetail({
               <button
                 type="button"
                 onClick={() => onSwitchStation(alternativeStation.id)}
-                className="px-5 py-3 rounded-2xl bg-[#10B981] hover:bg-emerald-600 text-white text-sm font-bold cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="px-5 py-3 rounded-full bg-[#10B981] hover:bg-emerald-600 text-white text-sm font-bold cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 {txt(T.s2.switchToPrefix, lang)} {txt(alternativeStation.name, lang)}
               </button>
@@ -328,13 +327,13 @@ export function StationDetail({
           )}
 
           {/* Slot Picker */}
-          <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-6 sm:p-8 lux-pink-shadow">
+          <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-6 sm:p-8 lux-pink-shadow">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
               <div>
                 <h2 className="font-display text-2xl font-bold text-[#26131D]">
                   {txt(T.s2.slotPickerTitle, lang)}
                 </h2>
-                <p className="text-sm text-[#6B525E] mt-0.5">
+                <p className="text-sm text-[#6B525E] mt-0.5 tabular-nums">
                   {freeSlotsCount} / {station.slots.length} {txt(T.s2.freeBaysSub, lang)}
                 </p>
               </div>
@@ -343,7 +342,7 @@ export function StationDetail({
                 <button
                   type="button"
                   onClick={() => setReportModalOpen(true)}
-                  className="px-4 py-2 rounded-full border border-red-200 bg-red-50 hover:bg-red-100 text-xs font-bold text-[#EF4444] cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+                  className="px-4 py-2 rounded-full border border-red-200 bg-red-50 hover:bg-red-100 text-xs font-bold text-[#EF4444] whitespace-nowrap cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
                 >
                   {txt(T.s2.blockedHelpBtn, lang)}
                 </button>
@@ -363,18 +362,18 @@ export function StationDetail({
                     type="button"
                     disabled={!isFree}
                     onClick={() => onSelectSlot(slot.id)}
-                    className={`p-4 rounded-2xl border-2 text-left transition focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                    className={`p-4 rounded-2xl border-2 text-left transition-all duration-200 focus-visible:ring-2 focus-visible:ring-pink-400 ${
                       isSelected && isFree
-                        ? 'border-[var(--accent-pink)] bg-[#FCE7F3]/75 ring-4 ring-[#EC4899]/15 cursor-pointer'
+                        ? 'border-[var(--accent-pink)] bg-[#FCE7F3]/75 ring-4 ring-[#EC4899]/15 active:scale-[0.98] cursor-pointer'
                         : isFree
-                        ? 'border-emerald-300 bg-emerald-50/75 hover:border-[#10B981] cursor-pointer'
+                        ? 'border-emerald-300 bg-emerald-50/75 hover:border-[#10B981] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer'
                         : isInUse
                         ? 'border-gray-200 bg-gray-100/80 opacity-85 cursor-not-allowed'
                         : 'border-red-200 bg-red-50/80 opacity-90 cursor-not-allowed'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-display font-bold text-lg text-[#26131D]">
+                      <span className="font-display font-bold text-lg text-[#26131D] tabular-nums">
                         {txt(T.s2.slotWord, lang)} {slot.slotNumber}
                       </span>
                       {isFree ? (
@@ -387,7 +386,7 @@ export function StationDetail({
                     </div>
 
                     <p
-                      className={`text-xs font-extrabold ${
+                      className={`text-xs font-extrabold tabular-nums ${
                         isFree
                           ? 'text-[#047857]'
                           : isInUse
@@ -413,13 +412,13 @@ export function StationDetail({
           </section>
 
           {/* Verified Jaipur Driver Reviews */}
-          <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-6 sm:p-8 lux-pink-shadow space-y-5">
+          <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-6 sm:p-8 lux-pink-shadow space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <h2 className="font-display text-2xl font-bold text-[#26131D]">
                   {txt(T.s2.reviewsTitle, lang)}
                 </h2>
-                <span className="px-3 py-1 rounded-full bg-[#FCE7F3] text-[#BE185D] text-xs font-extrabold">
+                <span className="px-3 py-1 rounded-full bg-[#FCE7F3] text-[#BE185D] text-xs font-extrabold tabular-nums whitespace-nowrap">
                   {station.rating} ★
                 </span>
               </div>
@@ -427,7 +426,7 @@ export function StationDetail({
               <button
                 type="button"
                 onClick={() => setReviewFormOpen(!reviewFormOpen)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-xs font-bold text-[#BE185D] cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FCE7F3] hover:bg-[#FBCFE8] text-xs font-bold text-[#BE185D] whitespace-nowrap cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <MessageSquarePlus className="w-4 h-4" />
                 {txt(T.s2.writeReview, lang)}
@@ -504,7 +503,7 @@ export function StationDetail({
               {station.reviews.map((rev) => (
                 <div
                   key={rev.id}
-                  className="p-4 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] space-y-2"
+                  className="p-4 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div>
@@ -513,7 +512,7 @@ export function StationDetail({
                         {rev.carModel} • {txt(rev.dateLabel, lang)}
                       </p>
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#F9D0E2] text-xs font-bold text-[#26131D]">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-pink-100/90 text-xs font-bold text-[#26131D] tabular-nums whitespace-nowrap">
                       <Star className="w-3.5 h-3.5 fill-[#F59E0B] text-[#F59E0B]" />
                       {rev.stars}.0
                     </span>
@@ -527,7 +526,7 @@ export function StationDetail({
                     {rev.tags.map((tg) => (
                       <span
                         key={tg}
-                        className="px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#BE185D] text-[11px] font-bold"
+                        className="px-2.5 py-0.5 rounded-full bg-[#FCE7F3] text-[#BE185D] text-[11px] font-bold whitespace-nowrap"
                       >
                         {tg}
                       </span>
@@ -540,10 +539,10 @@ export function StationDetail({
         </div>
 
         {/* Right Column (42%): Sticky Summary & Amenities */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-6 sm:p-8 lux-pink-shadow space-y-5">
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-white/92 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-6 sm:p-8 lux-pink-shadow space-y-5">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <span
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold tabular-nums whitespace-nowrap ${
                 !hasFreeSlot
                   ? 'bg-red-100 text-[#EF4444]'
                   : station.isCheckOnArrival || freeSlotsCount === 1
@@ -565,7 +564,7 @@ export function StationDetail({
             <button
               type="button"
               onClick={() => setHowWeKnowOpen(!howWeKnowOpen)}
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#BE185D] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#BE185D] hover:underline whitespace-nowrap cursor-pointer transition-all duration-200 active:scale-[0.98]"
             >
               <HelpCircle className="w-4 h-4" />
               {txt(T.s2.howWeKnow, lang)}
@@ -573,7 +572,7 @@ export function StationDetail({
           </div>
 
           {howWeKnowOpen && (
-            <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] text-sm font-semibold text-[#26131D]">
+            <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 text-sm font-semibold text-[#26131D]">
               {txt(station.howWeKnow, lang)}
             </div>
           )}
@@ -584,7 +583,7 @@ export function StationDetail({
               {txt(T.s2.amenitiesTitle, lang)}
             </p>
             <div className="grid grid-cols-2 gap-2.5 text-xs font-bold">
-              <div className="p-3 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] flex items-center gap-2 text-[#26131D]">
+              <div className="p-3 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 flex items-center gap-2 text-[#26131D]">
                 <Umbrella className="w-4 h-4 text-[var(--accent-pink)] shrink-0" />
                 <span>
                   {station.shade === 'basement'
@@ -596,21 +595,21 @@ export function StationDetail({
               </div>
 
               {station.hasCafe && (
-                <div className="p-3 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] flex items-center gap-2 text-[#26131D]">
+                <div className="p-3 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 flex items-center gap-2 text-[#26131D]">
                   <Coffee className="w-4 h-4 text-[#F59E0B] shrink-0" />
                   <span>{txt(T.s2.amenityCafe, lang)}</span>
                 </div>
               )}
 
               {station.hasWashrooms && (
-                <div className="p-3 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] flex items-center gap-2 text-[#26131D]">
+                <div className="p-3 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 flex items-center gap-2 text-[#26131D]">
                   <Droplets className="w-4 h-4 text-[#10B981] shrink-0" />
                   <span>{txt(T.s2.amenityWashroom, lang)}</span>
                 </div>
               )}
 
               {station.hasAcLounge && (
-                <div className="p-3 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] flex items-center gap-2 text-[#26131D]">
+                <div className="p-3 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 flex items-center gap-2 text-[#26131D]">
                   <Wind className="w-4 h-4 text-[var(--accent-pink)] shrink-0" />
                   <span>{txt(T.s2.amenityAc, lang)}</span>
                 </div>
@@ -618,11 +617,11 @@ export function StationDetail({
             </div>
           </div>
 
-          <hr className="border-[#F9D0E2]" />
+          <hr className="border-pink-100/90" />
 
           {/* Personalized Estimate from chargingMath */}
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-[#FCE7F3]/55 border border-[#F9D0E2]">
+            <div className="p-4 rounded-2xl bg-[#FCE7F3]/55 border border-pink-100/90 tabular-nums">
               <p className="text-sm font-bold text-[#BE185D]">
                 {vehicle.name} • {startPct}% → {targetPercent}% • ~{activeEstimate.minsNeeded}{' '}
                 {txt(T.s1.minsText, lang)} • Est. ₹{formatRupees(activeEstimate.totalInr)}
@@ -637,7 +636,7 @@ export function StationDetail({
             <div>
               <div className="flex items-center justify-between text-xs font-bold text-[#6B525E] mb-1.5">
                 <span>{txt(T.s2.targetBatteryLabel, lang)}</span>
-                <span className="text-[#BE185D]">{targetPercent}%</span>
+                <span className="text-[#BE185D] tabular-nums">{targetPercent}%</span>
               </div>
               <input
                 type="range"
@@ -652,7 +651,7 @@ export function StationDetail({
             </div>
 
             {condition === 'hot' && (
-              <div className="p-4 rounded-2xl bg-amber-50 border border-[#F59E0B]/50 flex items-start gap-2.5 text-sm font-semibold text-amber-950">
+              <div className="p-4 rounded-2xl bg-amber-50 border border-[#F59E0B]/50 flex items-start gap-2.5 text-sm font-semibold text-amber-950 tabular-nums">
                 <SunMedium className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" />
                 <span>
                   {txt(T.s2.hotWarningPrefix, lang)}
@@ -674,7 +673,7 @@ export function StationDetail({
             type="button"
             disabled={!hasFreeSlot}
             onClick={onHoldAndPay}
-            className="w-full h-14 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] disabled:opacity-50 disabled:cursor-not-allowed text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+            className="w-full h-14 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] disabled:opacity-50 disabled:cursor-not-allowed text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
           >
             {txt(T.s2.cta, lang)}
           </button>
@@ -700,7 +699,7 @@ export function StationDetail({
           aria-label={txt(T.s2.reportTitle, lang)}
         >
           <div
-            className="w-full max-w-md bg-white rounded-3xl p-7 shadow-2xl border border-[#F9D0E2] space-y-5"
+            className="animate-modalPop w-full max-w-md bg-white rounded-3xl p-7 shadow-2xl border border-pink-100/90 space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">
@@ -711,7 +710,7 @@ export function StationDetail({
                 type="button"
                 onClick={() => setReportModalOpen(false)}
                 aria-label={txt(T.s2.close, lang)}
-                className="w-9 h-9 rounded-full bg-[#FFF6F9] flex items-center justify-center cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="w-9 h-9 rounded-full bg-[#FFF6F9] flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -721,7 +720,7 @@ export function StationDetail({
               <button
                 type="button"
                 onClick={() => handleReportChoice('blocked')}
-                className="w-full p-4 rounded-2xl border-2 border-[#F9D0E2] hover:border-[#EF4444] bg-[#FFF6F9] text-left font-bold text-base text-[#26131D] flex items-center gap-3 cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="w-full p-4 rounded-2xl border-2 border-pink-100/90 hover:border-[#EF4444] bg-[#FFF6F9] text-left font-bold text-base text-[#26131D] flex items-center gap-3 cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <Sparkles className="w-5 h-5 text-[#F59E0B]" />
                 {txt(T.s2.petrolParked, lang)}
@@ -730,7 +729,7 @@ export function StationDetail({
               <button
                 type="button"
                 onClick={() => handleReportChoice('broken')}
-                className="w-full p-4 rounded-2xl border-2 border-[#F9D0E2] hover:border-[#EF4444] bg-[#FFF6F9] text-left font-bold text-base text-[#26131D] flex items-center gap-3 cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="w-full p-4 rounded-2xl border-2 border-pink-100/90 hover:border-[#EF4444] bg-[#FFF6F9] text-left font-bold text-base text-[#26131D] flex items-center gap-3 cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <Wrench className="w-5 h-5 text-[#EF4444]" />
                 {txt(T.s2.chargerBroken, lang)}

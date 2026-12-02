@@ -94,17 +94,17 @@ export function HeroBanner({
         </div>
       )}
 
-      <section className="relative z-10 grid grid-cols-1 lg:grid-cols-[44fr_56fr] gap-6 items-stretch">
+      <section className="relative z-10 animate-fadeIn grid grid-cols-1 lg:grid-cols-[44fr_56fr] gap-6 items-stretch">
         {/* Left Column (44%): Frosted Light-Pink Surface with Headline, Subtitle, Search & Filters */}
         <div
           className={`rounded-3xl p-6 sm:p-7 lg:p-8 flex flex-col justify-center space-y-5 ${
             isLofi
               ? 'bg-zinc-50 border-2 border-dashed border-zinc-900'
-              : 'bg-white/85 backdrop-blur-xl border border-[#F9D0E2] shadow-sm'
+              : 'bg-white/88 backdrop-blur-xl border border-pink-100/90 lux-pink-shadow'
           }`}
         >
           <div>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#26131D] tracking-tight leading-[1.12]">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#26131D] tracking-tight leading-[1.12]">
               {txt(T.s1.heroTitle, lang)}
             </h1>
             <p className="text-base sm:text-[17px] text-[#6B525E] font-medium mt-2.5">
@@ -113,7 +113,7 @@ export function HeroBanner({
           </div>
 
           <div className="space-y-3">
-            <div className="w-full flex items-center bg-white rounded-full border border-[#F9D0E2] px-4 sm:px-5 h-13 shadow-xs focus-within:border-[var(--accent-pink)] transition">
+            <div className="w-full flex items-center bg-white rounded-full border border-pink-100/90 px-4 sm:px-5 h-13 shadow-xs focus-within:border-[var(--accent-pink)] transition-colors duration-200">
               <Search className="w-5 h-5 text-[var(--accent-pink)] mr-3 shrink-0" />
               <input
                 type="text"
@@ -128,7 +128,7 @@ export function HeroBanner({
                   type="button"
                   onClick={() => onSearchChange('')}
                   aria-label={txt(T.s1.clearSearch, lang)}
-                  className="p-1.5 rounded-full hover:bg-[#FCE7F3] text-[#6B525E] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                  className="p-1.5 rounded-full hover:bg-[#FCE7F3] text-[#6B525E] cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -143,10 +143,10 @@ export function HeroBanner({
                     key={f}
                     type="button"
                     onClick={() => onFilterChange(f)}
-                    className={`px-4 sm:px-5 h-10 rounded-full text-sm font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                    className={`px-4 sm:px-5 h-10 rounded-full text-sm font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                       active
                         ? 'bg-[var(--accent-pink)] text-white shadow-sm shadow-[#EC4899]/25'
-                        : 'bg-white text-[#6B525E] border border-[#F9D0E2] hover:bg-[#FCE7F3] hover:text-[#BE185D]'
+                        : 'bg-white text-[#6B525E] border border-pink-100/90 hover:bg-[#FCE7F3] hover:text-[#BE185D]'
                     }`}
                   >
                     {txt(T.s1.filters[f], lang)}
@@ -163,7 +163,7 @@ export function HeroBanner({
             <div className="px-4 py-2.5 rounded-2xl border-2 border-dashed border-zinc-900 bg-white text-xs sm:text-sm font-extrabold tracking-wider text-zinc-900">
               {txt(T.s1.heroWireframeLabel, lang)}
             </div>
-            <span className="text-xs font-bold text-zinc-700">
+            <span className="text-xs font-bold text-zinc-700 whitespace-nowrap">
               {txt(T.s1.heroLocationTag, lang)}
             </span>
           </div>
@@ -176,7 +176,7 @@ export function HeroBanner({
             />
 
             {/* Subtle bottom-left badge */}
-            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/25 text-xs font-bold text-white">
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm border border-white/25 text-xs font-bold text-white whitespace-nowrap">
               <MapPin className="w-3.5 h-3.5 text-[#F9A8D4]" />
               <span>{txt(T.s1.heroLocationTag, lang)}</span>
             </span>
@@ -188,7 +188,7 @@ export function HeroBanner({
                   type="button"
                   onClick={() => setVideoPlaying((p) => !p)}
                   aria-label={videoPlaying ? txt(T.s1.pause, lang) : txt(T.s1.play, lang)}
-                  className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/25 text-white flex items-center justify-center transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                  className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/25 text-white flex items-center justify-center transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
                 >
                   {videoPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                 </button>
@@ -199,7 +199,7 @@ export function HeroBanner({
                 onClick={() => fileInputRef.current?.click()}
                 aria-label={txt(T.s1.swapMediaTooltip, lang)}
                 title={txt(T.s1.swapMediaTooltip, lang)}
-                className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/25 text-white flex items-center justify-center transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="w-9 h-9 rounded-full bg-black/45 hover:bg-black/65 border border-white/25 text-white flex items-center justify-center transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <Camera className="w-4 h-4" />
               </button>

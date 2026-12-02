@@ -32,6 +32,25 @@
   * {
     -webkit-tap-highlight-color: transparent;
   }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #f472b6 #fff6f9;
+  }
+
+  html::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: #fff6f9;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background-color: #f9a8d4;
+    border-radius: 9999px;
+  }
 }
 
 .font-display {
@@ -43,7 +62,83 @@
 }
 
 .lux-pink-shadow {
-  box-shadow: 0 18px 45px rgba(236, 72, 153, 0.09);
+  box-shadow: 0 12px 32px rgba(236, 72, 153, 0.07);
+}
+
+.pink-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #f472b6 #fff6f9;
+}
+
+.pink-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.pink-scrollbar::-webkit-scrollbar-track {
+  background: #fff6f9;
+}
+
+.pink-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #f9a8d4;
+  border-radius: 9999px;
+}
+
+.pink-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #ec4899;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modalPop {
+  animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawerSlide {
+  animation: drawerSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadeIn,
+  .animate-modalPop,
+  .animate-drawerSlide {
+    animation: none;
+  }
 }
 
 @keyframes kenburns {
@@ -123,7 +218,12 @@
 
 /* Hindi readability resilience */
 html[lang='hi'] body {
-  line-height: 1.65;
+  line-height: 1.7;
+}
+
+html[lang='hi'] p,
+html[lang='hi'] li {
+  line-height: 1.7;
 }
 
 /* Simple Wireframe (Lo-Fi) Mode */
@@ -138,6 +238,10 @@ html[lang='hi'] body {
   background: #f4f4f5 !important;
   background-image: radial-gradient(#d4d4d8 0.9px, transparent 0.9px) !important;
   background-size: 16px 16px !important;
+}
+
+[data-fidelity='lofi'] .lux-pink-shadow {
+  box-shadow: none !important;
 }
 
 [data-fidelity='lofi'] section,

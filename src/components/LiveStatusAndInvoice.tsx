@@ -97,8 +97,8 @@ export function LiveStatusAndInvoice({
 
   if (!activeCharge && !lastBill) {
     return (
-      <div className="max-w-xl mx-auto px-4 pt-12 pb-16">
-        <div className="bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-9 text-center lux-pink-shadow space-y-5">
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-8 py-8">
+        <div className="max-w-xl mx-auto bg-white/92 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-9 text-center lux-pink-shadow space-y-5 animate-fadeIn">
           <div className="w-16 h-16 rounded-2xl bg-[#FCE7F3] text-[var(--accent-pink)] flex items-center justify-center mx-auto">
             <BatteryCharging className="w-9 h-9" />
           </div>
@@ -109,7 +109,7 @@ export function LiveStatusAndInvoice({
           <button
             type="button"
             onClick={onGoStations}
-            className="px-7 h-14 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-lg font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+            className="px-7 h-14 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-lg font-bold transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
           >
             {txt(T.s4.goStations, lang)}
           </button>
@@ -154,7 +154,7 @@ export function LiveStatusAndInvoice({
     };
 
     return (
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-7 pb-16 space-y-7">
+      <div className="max-w-[1360px] mx-auto px-6 lg:px-8 py-8 space-y-7 animate-fadeIn">
         {/* Top Emerald Success Banner */}
         <section className="print:hidden rounded-3xl bg-gradient-to-r from-[#10B981] to-emerald-600 text-white p-6 sm:p-7 shadow-lg flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -173,7 +173,7 @@ export function LiveStatusAndInvoice({
             </div>
           </div>
 
-          <span className="px-4 py-2 rounded-full bg-white text-[#047857] text-sm font-extrabold">
+          <span className="px-4 py-2 rounded-full bg-white text-[#047857] text-sm font-extrabold tabular-nums whitespace-nowrap">
             {lastBill.id}
           </span>
         </section>
@@ -183,7 +183,7 @@ export function LiveStatusAndInvoice({
           {/* Left 58%: Printable Tax Invoice Card */}
           <div
             id="printable-invoice"
-            className="lg:col-span-7 bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-6 sm:p-8 lux-pink-shadow space-y-6"
+            className="lg:col-span-7 bg-white/92 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-6 sm:p-8 lux-pink-shadow space-y-6"
           >
             {/* Print-Only Header */}
             <div className="hidden print:flex items-center justify-between border-b border-gray-300 pb-4 mb-4">
@@ -195,24 +195,24 @@ export function LiveStatusAndInvoice({
                   Jaipur Public EV Fast-Charging Receipt • Original Copy
                 </p>
               </div>
-              <div className="text-right text-xs text-gray-700">
+              <div className="text-right text-xs text-gray-700 tabular-nums">
                 <p className="font-bold">{lastBill.id}</p>
                 <p>{lastBill.upiRef}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
-              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2]">
+              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90">
                 <span className="text-xs font-bold text-[#6B525E]">{txt(T.s4.receiptNo, lang)}</span>
-                <p className="font-bold text-base text-[#26131D] mt-0.5">{lastBill.id}</p>
+                <p className="font-bold text-base text-[#26131D] mt-0.5 tabular-nums">{lastBill.id}</p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2]">
+              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90">
                 <span className="text-xs font-bold text-[#6B525E]">{txt(T.s4.upiRef, lang)}</span>
-                <p className="font-bold text-base text-[#26131D] mt-0.5">{lastBill.upiRef}</p>
+                <p className="font-bold text-base text-[#26131D] mt-0.5 tabular-nums">{lastBill.upiRef}</p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2]">
+              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90">
                 <span className="text-xs font-bold text-[#6B525E]">
                   {txt(T.s4.paymentMode, lang)}
                 </span>
@@ -221,24 +221,24 @@ export function LiveStatusAndInvoice({
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2]">
+              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90">
                 <span className="text-xs font-bold text-[#6B525E]">{txt(T.s4.dateTime, lang)}</span>
-                <p className="font-bold text-base text-[#26131D] mt-0.5">
+                <p className="font-bold text-base text-[#26131D] mt-0.5 tabular-nums">
                   {lastBill.timeWindow} ({lastBill.durationMins} {txt(T.s1.minsText, lang)})
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2]">
+              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90">
                 <span className="text-xs font-bold text-[#6B525E]">
                   {txt(T.s4.stationSlot, lang)}
                 </span>
-                <p className="font-bold text-base text-[#26131D] mt-0.5">
+                <p className="font-bold text-base text-[#26131D] mt-0.5 tabular-nums">
                   {txt(lastBill.stationName, lang)} • {txt(T.s2.slotWord, lang)} #
                   {lastBill.slotNumber}
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2]">
+              <div className="p-3.5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90">
                 <span className="text-xs font-bold text-[#6B525E]">{txt(T.s4.vehicle, lang)}</span>
                 <p className="font-bold text-base text-[#26131D] mt-0.5">
                   {lastBill.carName} • {lastBill.plateNumber}
@@ -246,51 +246,51 @@ export function LiveStatusAndInvoice({
               </div>
             </div>
 
-            <div className="px-4 py-3 rounded-2xl bg-[#FCE7F3]/50 border border-[#F9D0E2] flex items-center justify-between text-sm font-bold text-[#BE185D]">
+            <div className="px-4 py-3 rounded-2xl bg-[#FCE7F3]/50 border border-pink-100/90 flex items-center justify-between text-sm font-bold text-[#BE185D]">
               <span>{txt(T.s4.batteryCharged, lang)}</span>
-              <span>
+              <span className="text-right tabular-nums whitespace-nowrap">
                 {lastBill.startPercent}% → {lastBill.endPercent}% (+{pctDelta}%)
               </span>
             </div>
 
             {/* Itemized Bill & GST Table */}
-            <div className="rounded-2xl border border-[#F9D0E2] overflow-hidden divide-y divide-[#F9D0E2] text-base">
-              <div className="px-5 py-3.5 flex items-center justify-between">
-                <span className="text-[#26131D]">
+            <div className="rounded-2xl border border-pink-100/90 overflow-hidden divide-y divide-pink-100/90 text-base">
+              <div className="px-5 py-3.5 flex items-center justify-between gap-4">
+                <span className="text-[#26131D] tabular-nums">
                   {txt(T.s4.energyDelivered, lang)} ({lastBill.unitsAdded.toFixed(2)}{' '}
                   {txt(T.s1.unitText, lang)} × ₹{lastBill.ratePerUnit.toFixed(2)})
                 </span>
-                <span className="font-bold text-[#26131D] tabular-nums">
+                <span className="font-bold text-[#26131D] text-right tabular-nums whitespace-nowrap">
                   ₹{formatRupees(lastBill.energyBaseInr)}
                 </span>
               </div>
 
               {lastBill.passDiscountInr > 0 && (
-                <div className="px-5 py-3.5 flex items-center justify-between bg-emerald-50/70">
+                <div className="px-5 py-3.5 flex items-center justify-between gap-4 bg-emerald-50/70">
                   <span className="text-[#047857] font-medium">
                     {txt(T.s4.passDiscountRow, lang)}
                   </span>
-                  <span className="font-bold text-[#047857] tabular-nums">
+                  <span className="font-bold text-[#047857] text-right tabular-nums whitespace-nowrap">
                     -₹{formatRupees(lastBill.passDiscountInr)}
                   </span>
                 </div>
               )}
 
-              <div className="px-5 py-3.5 flex items-center justify-between bg-[#FFF6F9]/70">
+              <div className="px-5 py-3.5 flex items-center justify-between gap-4 bg-[#FFF6F9]/70">
                 <span className="text-[#6B525E]">{txt(T.s4.platformFee, lang)}</span>
-                <span className="font-bold text-[#10B981]">{txt(T.s4.freeZero, lang)}</span>
+                <span className="font-bold text-[#10B981] text-right tabular-nums whitespace-nowrap">{txt(T.s4.freeZero, lang)}</span>
               </div>
 
-              <div className="px-5 py-3.5 flex items-center justify-between">
+              <div className="px-5 py-3.5 flex items-center justify-between gap-4">
                 <span className="text-[#6B525E]">{txt(T.s4.gstRow, lang)}</span>
-                <span className="font-bold text-[#26131D] tabular-nums">
+                <span className="font-bold text-[#26131D] text-right tabular-nums whitespace-nowrap">
                   ₹{formatRupees(lastBill.gstInr)}
                 </span>
               </div>
 
-              <div className="px-5 py-4 flex items-center justify-between bg-[#FCE7F3] text-[#BE185D]">
+              <div className="px-5 py-4 flex items-center justify-between gap-4 bg-[#FCE7F3] text-[#BE185D]">
                 <span className="font-display text-lg font-bold">{txt(T.s4.totalPaid, lang)}</span>
-                <span className="font-display text-2xl font-bold tabular-nums">
+                <span className="font-display text-2xl font-bold text-right tabular-nums whitespace-nowrap">
                   ₹{formatRupees(lastBill.totalInr)}
                 </span>
               </div>
@@ -300,7 +300,7 @@ export function LiveStatusAndInvoice({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="flex-1 min-w-[200px] h-13 rounded-2xl border-2 border-[#F9D0E2] bg-white hover:bg-[#FFF6F9] text-[#26131D] font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="flex-1 min-w-[200px] h-13 rounded-full border-2 border-pink-100/90 bg-white hover:bg-[#FFF6F9] text-[#26131D] font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <Printer className="w-4 h-4 text-[var(--accent-pink)]" />
                 {txt(T.s4.printBtn, lang)}
@@ -309,7 +309,7 @@ export function LiveStatusAndInvoice({
               <button
                 type="button"
                 onClick={handleShareClick}
-                className="flex-1 min-w-[200px] h-13 rounded-2xl border-2 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#047857] font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="flex-1 min-w-[200px] h-13 rounded-full border-2 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-[#047857] font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <Share2 className="w-4 h-4" />
                 {txt(T.s4.whatsappBtn, lang)}
@@ -319,18 +319,18 @@ export function LiveStatusAndInvoice({
 
           {/* Right 42%: Savings & Live Station Feedback (Hidden on Print) */}
           <div className="print:hidden lg:col-span-5 space-y-6">
-            <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-6 lux-pink-shadow space-y-4">
+            <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-6 lux-pink-shadow space-y-4">
               <h2 className="font-display text-xl font-bold text-[#26131D]">
                 {txt(T.s4.savingsTitle, lang)}
               </h2>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="p-4 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2]">
+                <div className="p-4 rounded-2xl bg-[#FFF6F9] border border-pink-100/90">
                   <p className="text-xs font-bold text-[#6B525E] flex items-center gap-1.5">
                     <Route className="w-4 h-4 text-[var(--accent-pink)]" />
                     {txt(T.s4.rangeAdded, lang)}
                   </p>
-                  <p className="font-display text-2xl font-bold text-[#26131D] mt-1">
+                  <p className="font-display text-2xl font-bold text-[#26131D] mt-1 tabular-nums">
                     +{lastBill.rangeAddedKm} km
                   </p>
                 </div>
@@ -340,27 +340,27 @@ export function LiveStatusAndInvoice({
                     <Fuel className="w-4 h-4" />
                     {txt(T.s4.petrolSaved, lang)}
                   </p>
-                  <p className="font-display text-2xl font-bold text-[#047857] mt-1">
+                  <p className="font-display text-2xl font-bold text-[#047857] mt-1 tabular-nums">
                     ₹{lastBill.petrolSavedInr.toLocaleString('en-IN')}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2]">
+                <div className="p-4 rounded-2xl bg-[#FFF6F9] border border-pink-100/90">
                   <p className="text-xs font-bold text-[#6B525E] flex items-center gap-1.5">
                     <Leaf className="w-4 h-4 text-[#10B981]" />
                     {txt(T.s4.co2Saved, lang)}
                   </p>
-                  <p className="font-display text-2xl font-bold text-[#26131D] mt-1">
+                  <p className="font-display text-2xl font-bold text-[#26131D] mt-1 tabular-nums">
                     {lastBill.co2SavedKg} kg
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FCE7F3] border border-[#F9D0E2]">
+                <div className="p-4 rounded-2xl bg-[#FCE7F3] border border-pink-100/90">
                   <p className="text-xs font-bold text-[#BE185D] flex items-center gap-1.5">
                     <Award className="w-4 h-4" />
                     {txt(T.s4.rewards, lang)}
                   </p>
-                  <p className="font-display text-2xl font-bold text-[#BE185D] mt-1">
+                  <p className="font-display text-2xl font-bold text-[#BE185D] mt-1 tabular-nums">
                     +{lastBill.rewardPoints} pts
                   </p>
                 </div>
@@ -368,7 +368,7 @@ export function LiveStatusAndInvoice({
             </section>
 
             {/* Quick Station Rating Synced to Screen 2 */}
-            <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-6 lux-pink-shadow space-y-4">
+            <section className="bg-white/92 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-6 lux-pink-shadow space-y-4">
               <h2 className="font-display text-xl font-bold text-[#26131D]">
                 {txt(T.s4.ratingTitle, lang)}
               </h2>
@@ -465,7 +465,7 @@ export function LiveStatusAndInvoice({
             <button
               type="button"
               onClick={onBackStations}
-              className="w-full h-14 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+              className="w-full h-14 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               {txt(T.s4.backStationsBtn, lang)}
             </button>
@@ -501,10 +501,10 @@ export function LiveStatusAndInvoice({
   const offset = circumference - (pct / 100) * circumference;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-16">
-      <div className="bg-white/92 backdrop-blur-xl rounded-3xl border border-[#F9D0E2] p-7 sm:p-10 lux-pink-shadow space-y-8">
+    <div className="max-w-[1360px] mx-auto px-6 lg:px-8 py-8">
+      <div className="max-w-3xl mx-auto bg-white/92 backdrop-blur-xl rounded-3xl border border-pink-100/90 p-7 sm:p-10 lux-pink-shadow space-y-8 animate-fadeIn">
         <div className="text-center space-y-1.5">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-[#047857] text-xs font-extrabold">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-[#047857] text-xs font-extrabold tabular-nums whitespace-nowrap">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
             {txt(T.s2.slotWord, lang)} #{charge.slotNumber} • {charge.carName}
           </span>
@@ -520,7 +520,14 @@ export function LiveStatusAndInvoice({
         {/* Battery Ring + Fast Forward */}
         <div className="flex flex-col items-center gap-4">
           <div className="relative w-52 h-52 flex items-center justify-center">
-            <svg className="w-full h-full -rotate-90" viewBox="0 0 190 190">
+            <svg
+              className={`w-full h-full -rotate-90 ${
+                pct >= 75
+                  ? 'drop-shadow-[0_0_12px_rgba(16,185,129,0.28)]'
+                  : 'drop-shadow-[0_0_12px_rgba(236,72,153,0.25)]'
+              }`}
+              viewBox="0 0 190 190"
+            >
               <defs>
                 <linearGradient id="pinkToEmeraldRing" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#EC4899" />
@@ -538,14 +545,14 @@ export function LiveStatusAndInvoice({
                 strokeDasharray={circumference}
                 strokeDashoffset={offset}
                 fill="none"
-                className="transition-all duration-500"
+                className="transition-[stroke-dashoffset,stroke] duration-700 ease-out"
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="font-display text-4xl sm:text-[44px] font-bold text-[#26131D] tabular-nums">
                 {pct}%
               </span>
-              <span className="text-xs font-bold text-[#6B525E]">
+              <span className="text-xs font-bold text-[#6B525E] tabular-nums">
                 {txt(T.s4.targetWord, lang)} {charge.targetPercent}%
               </span>
             </div>
@@ -555,7 +562,7 @@ export function LiveStatusAndInvoice({
             <button
               type="button"
               onClick={onFastForward}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-[#BE185D] hover:bg-[#FCE7F3] cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-[#BE185D] hover:bg-[#FCE7F3] whitespace-nowrap cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               <FastForward className="w-3.5 h-3.5" />
               {txt(T.s4.fastForward, lang)}
@@ -565,21 +572,21 @@ export function LiveStatusAndInvoice({
 
         {/* 3 Huge Stat Tiles from chargingMath.ts */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] text-center">
+          <div className="p-5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 text-center">
             <p className="text-xs font-bold text-[#6B525E] uppercase">{txt(T.s4.costSoFar, lang)}</p>
             <p className="font-display text-3xl sm:text-4xl font-bold text-[#BE185D] mt-1 tabular-nums">
               ₹{formatRupees(elapsedFinancials.totalInr)}
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] text-center">
+          <div className="p-5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 text-center">
             <p className="text-xs font-bold text-[#6B525E] uppercase">{txt(T.s4.timeLeft, lang)}</p>
             <p className="font-display text-3xl sm:text-4xl font-bold text-[#26131D] mt-1 tabular-nums">
               {remainingFinancials.minsNeeded}m
             </p>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#FFF6F9] border border-[#F9D0E2] text-center">
+          <div className="p-5 rounded-2xl bg-[#FFF6F9] border border-pink-100/90 text-center">
             <p className="text-xs font-bold text-[#6B525E] uppercase">
               {txt(T.s4.powerAdded, lang)}
             </p>
@@ -600,7 +607,7 @@ export function LiveStatusAndInvoice({
         <button
           type="button"
           onClick={() => setConfirmStopOpen(true)}
-          className="w-full h-14 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 flex items-center justify-center gap-2.5 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+          className="w-full h-14 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-lg font-bold shadow-lg shadow-[#EC4899]/25 flex items-center justify-center gap-2.5 cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
         >
           <StopCircle className="w-5 h-5" />
           <span>{txt(T.s4.stopPayBtn, lang)}</span>
@@ -617,11 +624,11 @@ export function LiveStatusAndInvoice({
           aria-label="Stop charging confirmation"
         >
           <div
-            className="w-full max-w-md bg-white rounded-3xl p-7 shadow-2xl border border-[#F9D0E2] space-y-5"
+            className="animate-modalPop w-full max-w-md bg-white rounded-3xl p-7 shadow-2xl border border-pink-100/90 space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display text-2xl font-bold text-[#26131D]">
+              <h3 className="font-display text-2xl font-bold text-[#26131D] tabular-nums">
                 {txt(T.s4.confirmTitlePrefix, lang)} {pct}% {txt(T.s4.confirmTitleMid, lang)} ₹
                 {formatRupees(elapsedFinancials.totalInr)}
                 {txt(T.s4.confirmTitleSuffix, lang)}
@@ -630,7 +637,7 @@ export function LiveStatusAndInvoice({
                 type="button"
                 onClick={() => setConfirmStopOpen(false)}
                 aria-label={txt(T.s2.close, lang)}
-                className="w-9 h-9 rounded-full bg-[#FFF6F9] flex items-center justify-center cursor-pointer shrink-0 focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="w-9 h-9 rounded-full bg-[#FFF6F9] flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-[0.98] shrink-0 focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -643,7 +650,7 @@ export function LiveStatusAndInvoice({
                   setConfirmStopOpen(false);
                   onStopAndPay();
                 }}
-                className="w-full h-13 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white font-bold text-base cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="w-full h-13 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white font-bold text-base transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 {txt(T.s4.confirmYes, lang)}
               </button>
@@ -651,7 +658,7 @@ export function LiveStatusAndInvoice({
               <button
                 type="button"
                 onClick={() => setConfirmStopOpen(false)}
-                className="w-full h-12 rounded-2xl border border-[#F9D0E2] bg-[#FFF6F9] text-[#26131D] font-bold text-base cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="w-full h-12 rounded-full border border-pink-100/90 bg-[#FFF6F9] text-[#26131D] font-bold text-base transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 {txt(T.s4.confirmNo, lang)}
               </button>

@@ -122,13 +122,13 @@ export function RoleSelectModal({
       aria-label={txt(T.roleModal.heading, lang)}
     >
       <div
-        className="max-w-2xl w-full bg-white rounded-3xl p-6 sm:p-8 border border-[#F9D0E2] shadow-2xl max-h-[92vh] overflow-y-auto space-y-6"
+        className="animate-modalPop pink-scrollbar max-w-2xl w-full bg-white rounded-3xl p-6 sm:p-8 border border-pink-100/90 shadow-2xl max-h-[92vh] overflow-y-auto space-y-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Bar: Small EVPluginJaipur Logo + Language Toggle (and optional Close X) */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#FCE7F3] border border-[#F9D0E2] flex items-center justify-center relative shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#FCE7F3] border border-pink-100/90 flex items-center justify-center relative shrink-0">
               <svg viewBox="0 0 36 36" className="w-7 h-7 text-[var(--accent-pink)]" fill="none" aria-hidden="true">
                 <path
                   d="M6 31 L6 16 Q18 4 30 16 L30 31"
@@ -146,11 +146,11 @@ export function RoleSelectModal({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-full border border-[#F9D0E2] bg-[#FFF6F9] p-0.5">
+            <div className="inline-flex rounded-full border border-pink-100/90 bg-[#FFF6F9] p-0.5">
               <button
                 type="button"
                 onClick={() => onSetLang('en')}
-                className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                   lang === 'en' ? 'bg-[var(--accent-pink)] text-white' : 'text-[#6B525E]'
                 }`}
               >
@@ -159,7 +159,7 @@ export function RoleSelectModal({
               <button
                 type="button"
                 onClick={() => onSetLang('hi')}
-                className={`px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                   lang === 'hi' ? 'bg-[var(--accent-pink)] text-white' : 'text-[#6B525E]'
                 }`}
               >
@@ -172,7 +172,7 @@ export function RoleSelectModal({
                 type="button"
                 onClick={onClose}
                 aria-label={txt(T.s2.close, lang)}
-                className="w-8 h-8 rounded-full bg-[#FFF6F9] hover:bg-[#FCE7F3] flex items-center justify-center text-[#26131D] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="w-8 h-8 rounded-full bg-[#FFF6F9] hover:bg-[#FCE7F3] flex items-center justify-center text-[#26131D] transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -202,10 +202,10 @@ export function RoleSelectModal({
                     key={card.id}
                     type="button"
                     onClick={() => onSelectRole(card.id)}
-                    className={`p-5 rounded-2xl border-2 text-left transition cursor-pointer flex flex-col justify-between gap-2 focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                    className={`p-5 rounded-2xl border-2 text-left transition-all duration-200 active:scale-[0.98] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(236,72,153,0.1)] cursor-pointer flex flex-col justify-between gap-2 focus-visible:ring-2 focus-visible:ring-pink-400 ${
                       active
                         ? 'border-[var(--accent-pink)] bg-[#FCE7F3]/75 shadow-sm'
-                        : 'border-[#F9D0E2] bg-[#FFF6F9]/80 hover:bg-[#FCE7F3]/60 hover:border-[var(--accent-pink)]'
+                        : 'border-pink-100/90 bg-[#FFF6F9]/80 hover:bg-[#FCE7F3]/60 hover:border-[var(--accent-pink)]'
                     }`}
                   >
                     <div className="flex items-start gap-2.5">
@@ -320,7 +320,7 @@ export function RoleSelectModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full h-13 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] disabled:opacity-75 text-white text-base font-bold shadow-lg shadow-[#EC4899]/25 flex items-center justify-center gap-2 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+                className="w-full h-13 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] disabled:opacity-75 text-white text-base font-bold shadow-lg shadow-[#EC4899]/25 flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
               >
                 <span>
                   {isSubmitting

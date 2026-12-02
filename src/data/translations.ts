@@ -84,7 +84,7 @@ export const T = {
   // Navbar Tabs & Controls
   tabs: {
     t1: { en: '1. Stations', hi: '1. स्टेशन' },
-    t2: { en: '2. Station Details', hi: '2. स्टेशन विवरण' },
+    t2: { en: '2. Details', hi: '2. विवरण' },
     t3: { en: '3. Pay & Start', hi: '3. भुगतान व शुरू' },
     t4: { en: '4. Live Status', hi: '4. लाइव स्थिति' },
   },

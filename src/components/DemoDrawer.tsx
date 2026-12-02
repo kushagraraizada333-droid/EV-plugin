@@ -51,11 +51,11 @@ export function DemoDrawer({
       aria-label={txt(T.demo.title, lang)}
     >
       <div
-        className="w-full max-w-md bg-white h-full overflow-y-auto p-8 shadow-2xl border-l border-[#F9D0E2] flex flex-col justify-between"
+        className="animate-drawerSlide pink-scrollbar w-full max-w-md bg-white h-full overflow-y-auto p-8 shadow-2xl border-l border-pink-100/90 flex flex-col justify-between"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-[#F9D0E2]">
+          <div className="flex items-center justify-between pb-4 border-b border-pink-100/90">
             <h2 className="font-display text-2xl font-bold text-[#26131D]">
               {txt(T.demo.title, lang)}
             </h2>
@@ -63,7 +63,7 @@ export function DemoDrawer({
               type="button"
               onClick={onClose}
               aria-label={txt(T.s2.close, lang)}
-              className="w-9 h-9 rounded-full bg-[#FFF6F9] flex items-center justify-center text-[#26131D] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+              className="w-9 h-9 rounded-full bg-[#FFF6F9] flex items-center justify-center text-[#26131D] transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               <X className="w-5 h-5" />
             </button>
@@ -78,10 +78,10 @@ export function DemoDrawer({
               <button
                 type="button"
                 onClick={() => onSetFidelity('hifi')}
-                className={`w-full p-4 rounded-2xl border-2 text-left text-base font-bold flex items-center justify-between cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                className={`w-full p-4 rounded-2xl border-2 text-left text-base font-bold flex items-center justify-between transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                   fidelity === 'hifi'
                     ? 'border-[var(--accent-pink)] bg-[#FCE7F3]/60 text-[#26131D]'
-                    : 'border-[#F9D0E2] text-[#6B525E]'
+                    : 'border-pink-100/90 text-[#6B525E]'
                 }`}
               >
                 <span>{txt(T.demo.hifi, lang)}</span>
@@ -90,10 +90,10 @@ export function DemoDrawer({
               <button
                 type="button"
                 onClick={() => onSetFidelity('lofi')}
-                className={`w-full p-4 rounded-2xl border-2 text-left text-base font-bold flex items-center justify-between cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                className={`w-full p-4 rounded-2xl border-2 text-left text-base font-bold flex items-center justify-between transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                   fidelity === 'lofi'
                     ? 'border-[#26131D] bg-gray-100 text-[#26131D]'
-                    : 'border-[#F9D0E2] text-[#6B525E]'
+                    : 'border-pink-100/90 text-[#6B525E]'
                 }`}
               >
                 <span>{txt(T.demo.lofi, lang)}</span>
@@ -113,27 +113,27 @@ export function DemoDrawer({
                   key={c}
                   type="button"
                   onClick={() => onSetCondition(c)}
-                  className={`w-full p-4 rounded-2xl border-2 text-left text-base font-bold flex items-center justify-between cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
+                  className={`w-full p-4 rounded-2xl border-2 text-left text-base font-bold flex items-center justify-between transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400 ${
                     condition === c
                       ? 'border-[var(--accent-pink)] bg-[#FCE7F3]/60 text-[#26131D]'
-                      : 'border-[#F9D0E2] text-[#6B525E]'
+                      : 'border-pink-100/90 text-[#6B525E]'
                   }`}
                 >
-                  <span>{c === 'normal' ? txt(T.demo.normal, lang) : txt(T.demo.hot, lang)}</span>
+                  <span className="tabular-nums">{c === 'normal' ? txt(T.demo.normal, lang) : txt(T.demo.hot, lang)}</span>
                   {condition === c && <Check className="w-5 h-5 text-[var(--accent-pink)]" />}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#F9D0E2] space-y-3">
+          <div className="pt-4 border-t border-pink-100/90 space-y-3">
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onSwitchToLogin();
               }}
-              className="w-full h-12 rounded-2xl border border-[#F9D0E2] bg-[#FFF6F9] hover:bg-[#FCE7F3] text-[#BE185D] font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+              className="w-full h-12 rounded-full border border-pink-100/90 bg-[#FFF6F9] hover:bg-[#FCE7F3] text-[#BE185D] font-bold flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               <LogIn className="w-4 h-4" />
               {txt(T.demo.switchLogin, lang)}
@@ -145,7 +145,7 @@ export function DemoDrawer({
                 onClose();
                 onResetDemo();
               }}
-              className="w-full h-12 rounded-2xl border border-red-200 bg-red-50 text-[#EF4444] font-bold flex items-center justify-center gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+              className="w-full h-12 rounded-full border border-red-200 bg-red-50 text-[#EF4444] font-bold flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               <RotateCcw className="w-4 h-4" />
               {txt(T.demo.reset, lang)}
@@ -156,7 +156,7 @@ export function DemoDrawer({
         <button
           type="button"
           onClick={onClose}
-          className="mt-6 w-full h-14 rounded-2xl bg-[var(--accent-pink)] text-white text-base font-bold cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+          className="mt-6 w-full h-14 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-white text-base font-bold transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
         >
           {txt(T.customize.done, lang)}
         </button>

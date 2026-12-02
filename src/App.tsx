@@ -583,7 +583,7 @@ export function App() {
   return (
     <div
       data-fidelity={fidelity}
-      className={`wireframe-page min-h-screen text-[#26131D] flex flex-col ${
+      className={`wireframe-page min-h-screen overflow-x-clip text-[#26131D] flex flex-col ${
         screen === 1 && fidelity !== 'lofi' ? 'bg-transparent' : 'bg-[#FFF6F9]'
       }`}
     >
@@ -607,7 +607,7 @@ export function App() {
 
       <main className="flex-1 w-full">
         {screen === 1 && (
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 pb-20 space-y-8">
+          <div className="max-w-[1360px] mx-auto px-6 lg:px-8 py-8 space-y-8">
             <HeroBanner
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
@@ -621,7 +621,7 @@ export function App() {
             />
 
             {/* 58 / 42 Frosted Glass Station List & Synced Map */}
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            <div className="relative z-10 animate-fadeIn grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
               <div className="lg:col-span-7">
                 <StationList
                   stations={filteredStations}

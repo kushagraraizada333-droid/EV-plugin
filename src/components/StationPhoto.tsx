@@ -43,12 +43,14 @@ export function StationPhoto({
             setImgFailed(true);
             setImgLoaded(true);
           }}
-          className={`w-full h-full object-cover transition-opacity duration-300 ${
+          className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
             imgLoaded ? 'opacity-100' : 'opacity-0'
           }`}
         />
       ) : (
-        <JaipurFallbackSvg sceneKind={photo.sceneKind} />
+        <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
+          <JaipurFallbackSvg sceneKind={photo.sceneKind} />
+        </div>
       )}
 
       {(showBadge || showLabelChip) && (
@@ -56,13 +58,13 @@ export function StationPhoto({
       )}
 
       {showLabelChip && (
-        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#26131D] text-xs font-bold shadow-xs border border-[#F9D0E2]">
+        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-[#26131D] text-xs font-bold whitespace-nowrap shadow-xs border border-pink-100/90">
           {txt(photo.label, lang)}
         </span>
       )}
 
       {showBadge && photo.badgeText && (
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-[#26131D] text-xs font-bold shadow-xs border border-[#F9D0E2]">
+        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-[#26131D] text-xs font-bold whitespace-nowrap shadow-xs border border-pink-100/90">
           <span
             className={`w-2 h-2 rounded-full ${
               photo.sceneKind === 'washrooms'

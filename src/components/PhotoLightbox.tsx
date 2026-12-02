@@ -53,7 +53,7 @@ export function PhotoLightbox({
       aria-label={txt(photo.label, lang)}
     >
       <div
-        className="w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#F9D0E2]"
+        className="animate-modalPop w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-pink-100/90"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative">
@@ -67,7 +67,7 @@ export function PhotoLightbox({
             type="button"
             onClick={onClose}
             aria-label={txt(T.s2.close, lang)}
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 text-[#26131D] flex items-center justify-center shadow-lg cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 text-[#26131D] flex items-center justify-center shadow-lg transition-all duration-200 active:scale-[0.98] cursor-pointer focus-visible:ring-2 focus-visible:ring-pink-400"
           >
             <X className="w-5 h-5" />
           </button>
@@ -85,7 +85,7 @@ export function PhotoLightbox({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-sm font-bold text-white cursor-pointer transition focus-visible:ring-2 focus-visible:ring-pink-400"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--accent-pink)] hover:bg-[var(--accent-pink-hover)] text-sm font-bold text-white cursor-pointer transition-all duration-200 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-pink-400"
             >
               <Upload className="w-4 h-4" />
               <span>{txt(T.s2.uploadPhoto, lang)}</span>
